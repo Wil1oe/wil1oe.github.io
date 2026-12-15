@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /photography.json
+---
+{%- comment -%}
+  GitHub Pages turns this into a list of every file under assets/photography
+  each time the site is built. photography.html reads it to build the gallery.
+  tools/preview.py makes the same list when previewing on your computer.
+{%- endcomment -%}
+{%- assign photos = site.static_files | where_exp: "f", "f.path contains '/assets/photography/'" -%}
+{"files": {{ photos | map: "path" | jsonify }}}

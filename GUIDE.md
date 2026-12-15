@@ -1,10 +1,17 @@
 # Portfolio Site Guide
 
-How the page is built, and how to add projects and media.
+How the site is built, and how to add projects, media and photos.
 
 ## How the page is built
 
-Everything is in one file, `index.html`. There's no build step. Tailwind, three.js and the fonts load from CDNs. It has three parts:
+The site has two pages:
+
+- `index.html`: the engineering projects page.
+- `photography.html`: the photo gallery (see [Photography](#photography) below).
+
+Both use the styles in `assets/css/site.css`. Tailwind, three.js and the fonts load from CDNs. Both pages have their own copy of the top bar, so if you change a link in one, change it in the other too.
+
+`index.html` has three parts:
 
 1. **Fixed HTML**: header, hero, About and Contact. Edit these directly in the HTML.
 2. **The `PROJECTS` list** (inside the `<script>`, after the `PROJECT CONFIGURATION` comment): one entry per project. This is the part you'll edit most.
@@ -56,10 +63,10 @@ The first item in `media` is the slide that shows first. Captions appear in the 
 
 ## Previewing and publishing
 
-- **Preview locally with a server.** If you open the file directly (`file://`), the 3D model can't load and its slide quietly disappears. Run this, then open http://localhost:8000:
+- **Preview locally with the preview server.** If you open the files directly (`file://`), the 3D model can't load and the photography page can't find its photos. Run this, then open http://localhost:8000:
 
   ```bash
-  cd ~/Documents/portfolio && python3 -m http.server 8000
+  cd ~/Documents/portfolio && python3 tools/preview.py
   ```
 
 - **Publish:**
@@ -71,6 +78,46 @@ The first item in `media` is the slide that shows first. Captions appear in the 
   The live site (https://wil1oe.github.io) updates a minute or two after the push.
 - **File sizes:** GitHub rejects files over 100 MB and warns over 50 MB. Compress videos before adding them.
 
+## Photography
+
+The photography page builds itself from the folders in `assets/photography/`:
+
+```
+assets/photography/
+  01-landscape/        → "Landscape"
+    img_0346.jpg
+    thumbs/img_0346.jpg   (made by the prep script)
+  02-aviation/         → "Aviation"
+  ...
+```
+
+- **Each folder is a type.** The folder name becomes the type's title: dashes and underscores turn into spaces and each word is capitalised. A leading number (`01-`, `02-`) sets the order and isn't shown. Without numbers, types are listed alphabetically.
+- **Photos inside a folder** are shown in filename order. `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` and `.gif` are picked up.
+- **Each type has its own link**, such as `/photography#landscape`.
+- **Empty folders don't show up**, because git doesn't store empty folders.
+
+### Adding photos
+
+1. Export or copy your photos into a type folder. To create a new type, make a new folder.
+2. Run the prep script:
+
+   ```bash
+   cd ~/Documents/portfolio && python3 tools/prep-photos.py
+   ```
+
+   It rotates each photo the right way up and shrinks it to 2400 px on the long edge. It saves it as a JPEG, makes a small grid thumbnail in `thumbs/`, and removes all metadata, including GPS location. It **replaces the files in place**, so keep your full-size originals somewhere else. Photos that are already done are skipped, so it's safe to run again.
+3. Preview with `python3 tools/preview.py`, then commit and push.
+
+To remove a photo, delete it and run the prep script again, which also deletes its thumbnail. To rename a type, rename its folder.
+
+If you skip the prep script, photos still show up, but full-size camera files will make the page very slow and may be too big for GitHub.
+
+### How the automatic list works
+
+A browser can't list the files in a folder on GitHub Pages. Instead, `photography.json` is a small Jekyll template. Every time you push, GitHub Pages builds the site and turns it into a list of every file under `assets/photography/`. The page reads that list. `tools/preview.py` makes the same list on your computer. `_config.yml` keeps `tools/` and this guide out of the published site.
+
+If photos don't appear after a push, check the repo's **Actions** tab for a failed "pages build and deployment" run.
+
 ## Changing colours
 
-The colours are set in two places that need to match: the `:root` CSS variables at the top of the `<style>` block, and the `PALETTES` entry in the script, which also sets the 3D scene background and grid. The "CS" logo in the header and `favicon.svg` have the colours written in directly, so change those too.
+The colours are set in two places that need to match: the `:root` CSS variables at the top of `assets/css/site.css`, and the `PALETTES` entry in the script, which also sets the 3D scene background and grid. The "CS" logo in the header and `favicon.svg` have the colours written in directly, so change those too.

@@ -11,167 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-page: #D5D0C4;
-      --bg-surface: #9CA5B1;
-      --bg-accent: #D5D0C4;
-      --bg-muted: #877C73;
-      --ink: #12313A;
-      --ink-soft: #44474D;
-      --header-bg: rgba(213, 208, 196, 0.94);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      margin: 0;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-
-    .theme-header {
-      background-color: var(--header-bg);
-      border-bottom: 1.5px solid var(--ink);
-    }
-
-    .theme-border {
-      border-color: var(--ink);
-    }
-
-    .theme-text-soft {
-      color: var(--ink-soft);
-    }
-
-    .theme-badge-solid {
-      background-color: var(--ink);
-      color: var(--bg-page);
-    }
-
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1.5px solid var(--ink);
-    }
-
-    /* Clean solid project card */
-    .project-card-blur {
-      background-color: var(--bg-surface);
-      border: 1.5px solid var(--ink);
-      padding: 1.5rem;
-    }
-
-    @media (min-width: 640px) {
-      .project-card-blur {
-        padding: 2rem;
-      }
-    }
-
-    .accent-pill {
-      background-color: var(--bg-accent);
-      border: 1px solid var(--ink);
-      color: var(--ink);
-    }
-
-    .muted-surface {
-      background-color: var(--bg-muted);
-    }
-
-    .btn-primary {
-      background-color: var(--ink);
-      color: var(--bg-page);
-      border: 1.5px solid var(--ink);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--bg-accent);
-      color: var(--ink);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-page);
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-accent);
-    }
-
-    .gallery-track {
-      display: flex;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-      height: 100%;
-    }
-
-    .gallery-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-surface);
-    }
-
-    .gallery-slide img,
-    .gallery-slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .placeholder-grid {
-      background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    .thumb-btn {
-      border: 1.5px solid transparent;
-      background-color: var(--bg-page);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-      opacity: 0.72;
-    }
-
-    .thumb-btn:hover {
-      opacity: 1;
-    }
-
-    .thumb-btn.active {
-      border-color: var(--ink);
-      opacity: 1;
-      box-shadow: 0 0 0 1px var(--ink);
-    }
-
-    .filter-btn.active {
-      background-color: var(--ink);
-      color: var(--bg-page);
-    }
-
-    .project-divider {
-      border-top: 1.5px solid var(--ink);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body id="top">
 
-  <!-- Sticky Navigation -->
+  <!-- Sticky Navigation (keep in step with photography.html) -->
   <header class="sticky top-0 z-40 theme-header backdrop-blur-sm">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight shrink-0">
@@ -180,13 +24,14 @@
           <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#9CA5B1" stroke-width="2"/>
           <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#12313A">CS</text>
         </svg>
-        <span class="truncate">Charlie Smith</span>
+        <span class="hidden sm:inline truncate">Charlie Smith</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#projects" class="hover:underline underline-offset-4">Projects</a>
-        <a href="#about" class="hover:underline underline-offset-4">About</a>
-        <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
+        <a href="#projects" class="nav-link hover:underline underline-offset-4">Projects</a>
+        <a href="#about" class="nav-link hover:underline underline-offset-4">About</a>
+        <a href="photography.html" class="nav-link hover:underline underline-offset-4">Photography</a>
+        <a href="#contact" class="nav-link hover:underline underline-offset-4">Contact</a>
       </nav>
 
     </div>

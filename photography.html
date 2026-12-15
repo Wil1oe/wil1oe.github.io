@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charlie Smith — Photography</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <style>
+    .photo-grid {
+      column-gap: 0.75rem;
+      columns: 1;
+    }
+
+    @media (min-width: 640px) {
+      .photo-grid { columns: 2; }
+    }
+
+    @media (min-width: 1024px) {
+      .photo-grid { columns: 3; }
+    }
+
+    .photo-tile {
+      display: block;
+      width: 100%;
+      margin: 0 0 0.75rem;
+      padding: 0;
+      break-inside: avoid;
+      border: 1.5px solid var(--ink);
+      background-color: var(--bg-surface);
+      cursor: zoom-in;
+      transition: opacity 0.2s ease;
+    }
+
+    .photo-tile:hover {
+      opacity: 0.88;
+    }
+
+    .photo-tile:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #lightbox {
+      background-color: rgba(10, 22, 26, 0.96);
+    }
+
+    #lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      user-select: none;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Sticky Navigation (keep in step with index.html) -->
+  <header class="sticky top-0 z-40 theme-header backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight shrink-0">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#D5D0C4" stroke="#12313A" stroke-width="4"/>
+          <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#9CA5B1" stroke-width="2"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#12313A">CS</text>
+        </svg>
+        <span class="hidden sm:inline truncate">Charlie Smith</span>
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
+        <a href="index.html#projects" class="nav-link hover:underline underline-offset-4">Projects</a>
+        <a href="index.html#about" class="nav-link hover:underline underline-offset-4">About</a>
+        <a href="photography.html" class="nav-link active" aria-current="page">Photography</a>
+        <a href="index.html#contact" class="nav-link hover:underline underline-offset-4">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero -->
+    <section class="py-12 sm:py-16 border-b-[1.5px] theme-border">
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <span class="accent-pill px-2.5 py-1 text-xs font-mono-tech uppercase tracking-wider">Photography Portfolio</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] max-w-3xl mb-3">
+        Photography
+      </h1>
+      <p id="photo-summary" class="font-mono-tech text-xs uppercase tracking-widest theme-text-soft">Loading photos&hellip;</p>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-10 sm:py-14">
+      <div id="type-filter" class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter photos by type"></div>
+      <div id="gallery" class="space-y-14"></div>
+    </section>
+
+    <footer class="py-12 project-divider mb-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono-tech theme-text-soft">
+        <span>&copy; <span id="year-span"></span> Charlie Smith</span>
+        <a href="index.html" class="hover:underline underline-offset-4">&larr; Engineering projects</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-screen photo viewer -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-6 h-14 shrink-0 text-xs font-mono-tech uppercase tracking-wider" style="color: #D5D0C4;">
+      <span id="lightbox-caption"></span>
+      <button id="lightbox-close" type="button" class="btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase min-h-[36px]" aria-label="Close photo viewer">Close &times;</button>
+    </div>
+    <div id="lightbox-stage" class="relative flex-1 min-h-0 flex items-center justify-center px-3 sm:px-20 pb-4">
+      <img id="lightbox-img" alt="" />
+      <button id="lightbox-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base">&larr;</button>
+      <button id="lightbox-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base">&rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Every subfolder of assets/photography becomes a photo type.
+    // The file list comes from photography.json, which GitHub Pages builds
+    // (and tools/preview.py makes when previewing locally).
+    // =========================================================================
+    const PHOTO_ROOT = "/assets/photography/";
+    const IMAGE_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
+
+    let TYPES = [];          // [{ folder, slug, name, photos: [{ src, thumb, alt }] }]
+    let activeSlug = "all";
+    const viewer = { type: null, index: 0, opener: null };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // "02-night_sky" -> "Night Sky"
+    function prettyName(folder) {
+      const name = folder.replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim();
+      return (name || folder).replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    // "02-night_sky" -> "night-sky"
+    function slugOf(folder) {
+      const s = folder.replace(/^\d+[-_ ]*/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      return s || folder.toLowerCase();
+    }
+
+    function stemOf(file) {
+      return file.replace(/\.[^.]+$/, "");
+    }
+
+    function toUrl(parts) {
+      return "assets/photography/" + parts.map(encodeURIComponent).join("/");
+    }
+
+    const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+
+    function buildTypes(files) {
+      const groups = new Map();
+      const thumbs = new Map();
+
+      files.forEach((path) => {
+        const at = path.indexOf(PHOTO_ROOT);
+        if (at === -1) return;
+        const parts = path.slice(at + PHOTO_ROOT.length).split("/");
+        if (parts.some((p) => !p || p.startsWith(".") || p.startsWith("_"))) return;
+
+        if (parts.length === 2 && IMAGE_RE.test(parts[1])) {
+          if (!groups.has(parts[0])) groups.set(parts[0], []);
+          groups.get(parts[0]).push(parts[1]);
+        } else if (parts.length === 3 && parts[1] === "thumbs" && IMAGE_RE.test(parts[2])) {
+          thumbs.set(parts[0] + "/" + stemOf(parts[2]), toUrl(parts));
+        }
+      });
+
+      return [...groups.keys()].sort(byName).map((folder) => {
+        const name = prettyName(folder);
+        const photos = groups.get(folder).sort(byName).map((file, i) => {
+          const src = toUrl([folder, file]);
+          return {
+            src,
+            thumb: thumbs.get(folder + "/" + stemOf(file)) || src,
+            alt: `${name} photo ${i + 1}`
+          };
+        });
+        return { folder, slug: slugOf(folder), name, photos };
+      });
+    }
+
+    function renderFilter() {
+      const total = TYPES.reduce((n, t) => n + t.photos.length, 0);
+      const buttons = [{ slug: "all", label: `All (${total})` }]
+        .concat(TYPES.map((t) => ({ slug: t.slug, label: `${t.name} (${t.photos.length})` })));
+
+      document.getElementById("type-filter").innerHTML = buttons
+        .map((b) => `
+          <button type="button" data-slug="${escapeHtml(b.slug)}" aria-pressed="${b.slug === activeSlug}"
+            class="filter-btn ${b.slug === activeSlug ? "active" : ""} btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">
+            ${escapeHtml(b.label)}
+          </button>`)
+        .join("");
+    }
+
+    function renderGallery() {
+      const shown = activeSlug === "all" ? TYPES : TYPES.filter((t) => t.slug === activeSlug);
+
+      document.getElementById("gallery").innerHTML = shown
+        .map((type) => {
+          const number = String(TYPES.indexOf(type) + 1).padStart(2, "0");
+          const tiles = type.photos
+            .map((p, i) => `
+              <button type="button" class="photo-tile" data-type="${escapeHtml(type.slug)}" data-index="${i}" aria-label="Open ${escapeHtml(p.alt)}">
+                <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async" />
+              </button>`)
+            .join("");
+          return `
+            <section id="type-${escapeHtml(type.slug)}" aria-labelledby="heading-${escapeHtml(type.slug)}">
+              <div class="flex items-end justify-between gap-4 mb-5 pb-3 border-b-[1.5px] theme-border">
+                <div>
+                  <p class="font-mono-tech text-xs uppercase tracking-widest theme-text-soft mb-1">${number} / ${escapeHtml(type.name)}</p>
+                  <h2 id="heading-${escapeHtml(type.slug)}" class="text-2xl sm:text-3xl font-bold tracking-tight">${escapeHtml(type.name)}</h2>
+                </div>
+                <span class="font-mono-tech text-xs theme-text-soft shrink-0">${type.photos.length} photo${type.photos.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="photo-grid">${tiles}</div>
+            </section>`;
+        })
+        .join("");
+    }
+
+    function showMessage(title, detail) {
+      document.getElementById("photo-summary").textContent = title;
+      document.getElementById("type-filter").innerHTML = "";
+      document.getElementById("gallery").innerHTML = `
+        <div class="surface-card p-6 sm:p-8">
+          <p class="font-semibold mb-1">${escapeHtml(title)}</p>
+          <p class="text-sm theme-text-soft">${escapeHtml(detail)}</p>
+        </div>`;
+    }
+
+    function applyHash() {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      activeSlug = TYPES.some((t) => t.slug === slug) ? slug : "all";
+      renderFilter();
+      renderGallery();
+    }
+
+    // ----- Full-screen viewer -------------------------------------------------
+    const lb = {
+      root: document.getElementById("lightbox"),
+      img: document.getElementById("lightbox-img"),
+      caption: document.getElementById("lightbox-caption"),
+      close: document.getElementById("lightbox-close")
+    };
+
+    function showPhoto(index) {
+      const photos = viewer.type.photos;
+      viewer.index = ((index % photos.length) + photos.length) % photos.length;
+      const photo = photos[viewer.index];
+
+      // Show the thumbnail straight away, then swap in the full-size photo.
+      lb.img.src = photo.thumb;
+      lb.img.alt = photo.alt;
+      if (photo.thumb !== photo.src) {
+        const full = new Image();
+        full.onload = () => {
+          if (viewer.type && viewer.type.photos[viewer.index] === photo) lb.img.src = photo.src;
+        };
+        full.src = photo.src;
+      }
+      lb.caption.textContent = `${viewer.type.name} · ${viewer.index + 1} / ${photos.length}`;
+
+      // Load the neighbours so arrowing through feels instant.
+      [viewer.index - 1, viewer.index + 1].forEach((i) => {
+        const p = photos[(i + photos.length) % photos.length];
+        if (p) new Image().src = p.src;
+      });
+
+      const single = photos.length < 2;
+      document.getElementById("lightbox-prev").classList.toggle("hidden", single);
+      document.getElementById("lightbox-next").classList.toggle("hidden", single);
+    }
+
+    function openViewer(type, index, opener) {
+      viewer.type = type;
+      viewer.opener = opener;
+      lb.root.classList.remove("hidden");
+      lb.root.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      showPhoto(index);
+      lb.close.focus();
+    }
+
+    function closeViewer() {
+      lb.root.classList.add("hidden");
+      lb.root.classList.remove("flex");
+      document.body.style.overflow = "";
+      lb.img.removeAttribute("src");
+      viewer.type = null;
+      if (viewer.opener) viewer.opener.focus();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("year-span").textContent = new Date().getFullYear();
+
+      try {
+        const res = await fetch("photography.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        TYPES = buildTypes(Array.isArray(data.files) ? data.files : []);
+      } catch (err) {
+        showMessage(
+          "Couldn't load the photo list.",
+          "If you're previewing on your computer, start the site with: python3 tools/preview.py"
+        );
+        return;
+      }
+
+      if (TYPES.length === 0) {
+        showMessage("No photos yet.", "Add a folder of photos under assets/photography to create a type.");
+        return;
+      }
+
+      const total = TYPES.reduce((n, t) => n + t.photos.length, 0);
+      document.getElementById("photo-summary").textContent =
+        `${total} photo${total === 1 ? "" : "s"} · ${TYPES.length} type${TYPES.length === 1 ? "" : "s"}`;
+      applyHash();
+      window.addEventListener("hashchange", applyHash);
+
+      document.getElementById("type-filter").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-slug]");
+        if (!btn) return;
+        const slug = btn.getAttribute("data-slug");
+        if (slug === "all") {
+          history.pushState(null, "", location.pathname);
+          applyHash();
+        } else {
+          location.hash = slug;
+        }
+      });
+
+      document.getElementById("gallery").addEventListener("click", (e) => {
+        const tile = e.target.closest(".photo-tile");
+        if (!tile) return;
+        const type = TYPES.find((t) => t.slug === tile.getAttribute("data-type"));
+        if (type) openViewer(type, Number(tile.getAttribute("data-index")), tile);
+      });
+
+      document.getElementById("lightbox-prev").addEventListener("click", () => showPhoto(viewer.index - 1));
+      document.getElementById("lightbox-next").addEventListener("click", () => showPhoto(viewer.index + 1));
+      lb.close.addEventListener("click", closeViewer);
+
+      // Click the dark background (not the photo or buttons) to close.
+      document.getElementById("lightbox-stage").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox-stage") closeViewer();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!viewer.type) return;
+        if (e.key === "Escape") closeViewer();
+        else if (e.key === "ArrowRight") showPhoto(viewer.index + 1);
+        else if (e.key === "ArrowLeft") showPhoto(viewer.index - 1);
+        else if (e.key === "Tab") {
+          // Keep keyboard focus inside the viewer while it's open.
+          const focusable = [...lb.root.querySelectorAll("button")].filter((b) => !b.classList.contains("hidden"));
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      let startX = 0;
+      lb.root.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      lb.root.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) >= 40) showPhoto(viewer.index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
