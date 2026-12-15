@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#D5D0C4" stroke="#12313A" stroke-width="4"/>
+  <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#9CA5B1" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#12313A">CS</text>
+</svg>

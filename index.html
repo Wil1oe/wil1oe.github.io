@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charlie Smith — Mechatronics &amp; Robotics Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #D5D0C4;
+      --bg-surface: #9CA5B1;
+      --bg-accent: #D5D0C4;
+      --bg-muted: #877C73;
+      --ink: #12313A;
+      --ink-soft: #44474D;
+      --header-bg: rgba(213, 208, 196, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .theme-header {
+      background-color: var(--header-bg);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .theme-border {
+      border-color: var(--ink);
+    }
+
+    .theme-text-soft {
+      color: var(--ink-soft);
+    }
+
+    .theme-badge-solid {
+      background-color: var(--ink);
+      color: var(--bg-page);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+    }
+
+    /* Clean solid project card */
+    .project-card-blur {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .project-card-blur {
+        padding: 2rem;
+      }
+    }
+
+    .accent-pill {
+      background-color: var(--bg-accent);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .muted-surface {
+      background-color: var(--bg-muted);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg-page);
+      border: 1.5px solid var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bg-accent);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-accent);
+    }
+
+    .gallery-track {
+      display: flex;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      height: 100%;
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+    }
+
+    .gallery-slide img,
+    .gallery-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .thumb-btn {
+      border: 1.5px solid transparent;
+      background-color: var(--bg-page);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.72;
+    }
+
+    .thumb-btn:hover {
+      opacity: 1;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--ink);
+      opacity: 1;
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .filter-btn.active {
+      background-color: var(--ink);
+      color: var(--bg-page);
+    }
+
+    .project-divider {
+      border-top: 1.5px solid var(--ink);
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 theme-header backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight shrink-0">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#D5D0C4" stroke="#12313A" stroke-width="4"/>
+          <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#9CA5B1" stroke-width="2"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#12313A">CS</text>
+        </svg>
+        <span class="truncate">Charlie Smith</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#projects" class="hover:underline underline-offset-4">Projects</a>
+        <a href="#about" class="hover:underline underline-offset-4">About</a>
+        <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="open-media-tester-btn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-medium rounded-sm flex items-center gap-1.5 min-h-[36px]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Test Media</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="py-12 sm:py-16 border-b-[1.5px] theme-border">
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <span class="accent-pill px-2.5 py-1 text-xs font-mono-tech uppercase tracking-wider">Engineering Portfolio</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.1] max-w-3xl mb-5">
+        Mechatronics &amp; Robotics engineering projects
+      </h1>
+
+      <!-- Quick Project Jump Index -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="#project-01" class="surface-card p-3.5 transition-colors flex items-center justify-between gap-3 hover:opacity-90">
+          <div class="min-w-0">
+            <div class="text-xs font-mono-tech theme-text-soft">01 / ROBOTICS</div>
+            <div class="text-sm font-semibold truncate">CNC Coil Winder</div>
+          </div>
+          <span class="font-mono-tech text-sm shrink-0">&rarr;</span>
+        </a>
+        <a href="#project-02" class="surface-card p-3.5 transition-colors flex items-center justify-between gap-3 hover:opacity-90">
+          <div class="min-w-0">
+            <div class="text-xs font-mono-tech theme-text-soft">02 / SOFTWARE</div>
+            <div class="text-sm font-semibold truncate">OptiFEM</div>
+          </div>
+          <span class="font-mono-tech text-sm shrink-0">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-10 sm:py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-widest theme-text-soft mb-1">Selected Works</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Project Archive</h2>
+        </div>
+
+        <!-- Category Filter -->
+        <div id="filter-bar" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by discipline">
+          <button type="button" data-filter="all" class="filter-btn active btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">All (2)</button>
+          <button type="button" data-filter="Robotics" class="filter-btn btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">Robotics</button>
+          <button type="button" data-filter="Software" class="filter-btn btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">Software</button>
+        </div>
+      </div>
+
+      <!-- Projects Container -->
+      <div id="projects-container" class="space-y-12"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 sm:py-16 project-divider">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-4">
+          <p class="font-mono-tech text-xs uppercase tracking-widest theme-text-soft mb-1">Background</p>
+          <h2 class="text-2xl font-bold tracking-tight">About Me</h2>
+        </div>
+        <div class="md:col-span-8 space-y-5">
+          <p class="text-base leading-relaxed theme-text-soft">
+            I&rsquo;m a Mechatronics and Robotics Engineering student at Queen&rsquo;s University. I like building hardware that moves and senses, taking projects from CAD and simulation through custom circuits and embedded C/C++ to working prototypes.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="surface-card p-4">
+              <div class="font-mono-tech text-xs uppercase theme-text-soft mb-1">Mechanical &amp; Sim</div>
+              <div class="text-sm font-semibold">SolidWorks, Onshape, Fusion 360, ANSYS, OpenFOAM</div>
+            </div>
+            <div class="surface-card p-4">
+              <div class="font-mono-tech text-xs uppercase theme-text-soft mb-1">Electronics</div>
+              <div class="text-sm font-semibold">Sensor Integration, Motor Control, Microcontroller Interfacing</div>
+            </div>
+            <div class="surface-card p-4">
+              <div class="font-mono-tech text-xs uppercase theme-text-soft mb-1">Software</div>
+              <div class="text-sm font-semibold">ROS 2, Embedded Firmware (Bare-Metal C / RTOS), Git, Linux, CAD Automation, Data Analysis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="py-12 project-divider mb-8">
+      <div class="surface-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-widest theme-text-soft mb-1">Get in Touch</p>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">Contact &amp; Links</h2>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button id="copy-email-btn" type="button" class="btn-primary px-4 py-2.5 text-xs font-mono-tech uppercase rounded-sm min-h-[42px]">
+            Copy Email
+          </button>
+          <a href="https://github.com/Wil1oe" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 text-xs font-mono-tech uppercase rounded-sm min-h-[42px] inline-flex items-center">
+            GitHub &nearr;
+          </a>
+          <a href="https://www.linkedin.com/in/charles-smith-8692b5354" target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5 text-xs font-mono-tech uppercase rounded-sm min-h-[42px] inline-flex items-center">
+            LinkedIn &nearr;
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono-tech theme-text-soft">
+        <span>&copy; <span id="year-span"></span> Charlie Smith</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Local Media Tester Modal -->
+  <div id="media-tester-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Test Local Media">
+    <div class="w-full max-w-md border-2 theme-border p-5 sm:p-6" style="background-color: var(--bg-page);">
+      <div class="flex items-center justify-between pb-3 border-b theme-border mb-4">
+        <h3 class="text-base font-bold">Test Local Media or 3D Model</h3>
+        <button id="media-tester-close" type="button" class="btn-secondary px-2.5 py-1 text-xs font-mono-tech min-h-[32px]">&times;</button>
+      </div>
+      <form id="media-tester-form" class="space-y-4">
+        <div>
+          <label for="tester-project" class="block text-xs font-mono-tech uppercase mb-1">Target Project</label>
+          <select id="tester-project" class="w-full border theme-border px-3 py-2 text-sm" style="background-color: var(--bg-surface);"></select>
+        </div>
+        <div>
+          <label for="tester-file" class="block text-xs font-mono-tech uppercase mb-1">Choose Image, GIF/WebP, Video, or .GLB/.GLTF</label>
+          <input id="tester-file" type="file" accept="image/*,video/*,.glb,.gltf" required class="w-full text-xs border theme-border p-2" style="background-color: var(--bg-surface);" />
+        </div>
+        <label class="flex items-center gap-2 text-xs font-mono-tech cursor-pointer">
+          <input id="tester-autoplay" type="checkbox" checked class="w-4 h-4 accent-black" />
+          <span>Autoplay &amp; loop if video / animated</span>
+        </label>
+        <div>
+          <label for="tester-caption" class="block text-xs font-mono-tech uppercase mb-1">Slide Caption</label>
+          <input id="tester-caption" type="text" placeholder="e.g., Bench test at 24V under 1.5 kg load" required class="w-full border theme-border px-3 py-2 text-sm" style="background-color: var(--bg-surface);" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="media-tester-cancel" type="button" class="btn-secondary px-4 py-2 text-xs font-mono-tech uppercase min-h-[38px]">Cancel</button>
+          <button type="submit" class="btn-primary px-4 py-2 text-xs font-mono-tech uppercase min-h-[38px]">Add to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 text-xs font-mono-tech border shadow-lg theme-badge-solid" style="border-color: var(--bg-accent);"></div>
+
+  <script>
+    // =========================================================================
+    // ATTACHED COLOR PALETTES (Toggle via top-right Palette button)
+    // =========================================================================
+    const PALETTES = [
+      {
+        name: "Palette 6: Teal",
+        page: "#D5D0C4",
+        surface: "#9CA5B1",
+        accent: "#D5D0C4",
+        muted: "#877C73",
+        ink: "#12313A",
+        inkSoft: "#44474D",
+        headerBg: "rgba(213, 208, 196, 0.94)",
+        sceneBg: 0x9CA5B1,
+        platformColor: 0x877C73,
+        gridLine: 0x12313A
+      }
+    ];
+    let currentPaletteIdx = 0;
+
+    function applyPalette(idx) {
+      currentPaletteIdx = idx % PALETTES.length;
+      const p = PALETTES[currentPaletteIdx];
+      const root = document.documentElement;
+      root.style.setProperty("--bg-page", p.page);
+      root.style.setProperty("--bg-surface", p.surface);
+      root.style.setProperty("--bg-accent", p.accent);
+      root.style.setProperty("--bg-muted", p.muted);
+      root.style.setProperty("--ink", p.ink);
+      root.style.setProperty("--ink-soft", p.inkSoft);
+      root.style.setProperty("--header-bg", p.headerBg);
+
+      // Update active 3D scenes immediately
+      activeViewers.forEach((v) => {
+        if (typeof v.setTheme === "function") v.setTheme(p);
+      });
+    }
+
+    // =========================================================================
+    // PROJECT CONFIGURATION
+    // Slide types: "image", "animated" (GIF/WebP or looping muted MP4/WebM),
+    //              "video" (with player controls), "model3d" (.glb/.gltf or rig)
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: "project-01",
+        number: "01",
+        title: "CNC Coil Winder",
+        year: "2026 · In Progress",
+        category: "Robotics",
+        tags: ["ESP32", "TMC2208", "In Progress"],
+        repoUrl: "https://github.com/Wil1oe/CNC-Coil-Winder",
+        overview:
+          "A synchronized two-axis CNC coil winding machine designed to wind voice coils and axial flux motors. Currently in active development, it pairs an ESP32 controller with a rigid 2020 extrusion frame to coordinate spindle rotation and wire-guide traverse, and will use a built-in web UI (not built yet).",
+        makeDescription:
+          "Constructed from a 2020 aluminum extrusion frame, an MGN9H linear rail, an 8mm (1mm pitch) lead screw, and custom 3D-printed mounts, powered by a 12V supply with 20 AWG wiring, NEMA 11 stepper motors, and TMC2208 drivers. Wire tension is currently handled with a constant friction load on the wire spool, with an active tension control system planned once smaller wire is supported. Most of the firmware still needs to be finished—a first version of the movement code is done and is currently being rebuilt, and the built-in web UI has not been built yet.",
+        specs: [
+          { label: "Status", value: "In Progress" },
+          { label: "Applications", value: "Voice Coils & Axial Flux Motors" },
+          { label: "Motors / Drivers", value: "NEMA 11 + TMC2208" },
+          { label: "Controller / Power", value: "ESP32 · 12V (20 AWG)" },
+          { label: "Linear Motion", value: "2020 · MGN9H · 8mm (1mm pitch)" },
+          { label: "Wire Tension", value: "Constant Friction (Active Planned)" },
+          { label: "Interface", value: "Built-in Web UI (Planned)" },
+          { label: "Firmware", value: "Movement v1 Done (Rebuilding)" }
+        ],
+        media: [
+          {
+            type: "model3d",
+            modelUrl: "assets/cnc-coil-winder/cnc_coil_winder_cad.glb",
+            animate: true,
+            label: "CNC Coil Winder 3D CAD",
+            caption: "Live 3D Model (CNC Coil Winder): Click the viewport to orbit and zoom. Pause stops model animation while keeping orbit active."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            fit: "contain",
+            src: "assets/cnc-coil-winder/cnc_coil_winder_orthographic_schematic.png",
+            alt: "CNC Coil Winder orthographic CAD schematic",
+            caption: "Orthographic CAD schematic of the CNC Coil Winder showing the spindle drive, linear rail extrusion, carriage, and leadscrew."
+          }
+        ]
+      },
+      {
+        id: "project-02",
+        number: "02",
+        title: "OptiFEM — Parametric FEA Optimization",
+        year: "2026",
+        category: "Software",
+        tags: ["FreeCAD", "CalculiX", "NSGA-II", "Python"],
+        repoUrl: "https://github.com/Wil1oe/OptiFEM",
+        overview:
+          "A FreeCAD workbench that turns any parametric CAD model into an automated FEA design-optimization study. Built for the aQuafoil design team at Queen's University to size a bent bamboo frame joint, OptiFEM samples the design space with gmsh and CalculiX, searches for the lightest passing design using Gaussian-process surrogates and NSGA-II, verifies mesh convergence, and writes the optimum back into FreeCAD.",
+        makeDescription:
+          "Implemented in Python 3.11+ with a SQLite-backed Latin-hypercube DOE runner, smoothed stress-singularity filtering away from bonded and fixed edges, three-level Richardson/GCI mesh convergence, orthotropic material cards, bolt pretension, and remote offloading over SSH/Docker or Slurm/Apptainer. Validated with ~2,100 automated tests and a case study that cut joint mass by 31% (7.04 kg to 4.85 kg) while raising minimum safety factor from 1.86 to 2.03.",
+        specs: [
+          { label: "Solver / Mesher", value: "CalculiX ccx 2.21 / gmsh" },
+          { label: "Optimizer", value: "Kriging Surrogate + NSGA-II" },
+          { label: "Case Study Mass", value: "7.04 kg -> 4.85 kg (-31%)" },
+          { label: "Min Safety Factor", value: "1.86 -> 2.03 (FOS >= 2)" }
+        ],
+        media: [
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_title.svg",
+            alt: "OptiFEM vector title page",
+            caption: "OptiFEM title page: Parametric FEA design optimization workbench for FreeCAD using CalculiX, gmsh, and NSGA-II."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_bamboo_joint_iso.png",
+            alt: "Optimized bamboo joint isometric CAD render",
+            caption: "Optimized aQuafoil bent bamboo frame joint with aluminium side plates, wooden plugs, and steel bolt sleeves."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_von_mises_stress_closeup.png",
+            alt: "Von Mises stress distribution at the joint",
+            caption: "Von Mises stress (MPa) at the joint under a 1,000 N tip load with smoothed stress-singularity filtering."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_deflection_side.png",
+            alt: "True-scale deflection under load",
+            caption: "True-scale deflection under 1,000 N load (32.3 mm tip deflection against a 50 mm limit)."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_design_space_plot.png",
+            alt: "Design space plot across 24 simulated variants",
+            caption: "Design space across 24 simulated variants comparing mass against minimum safety factor."
+          },
+          {
+            type: "image",
+            placeholder: false,
+            src: "assets/optifem/optifem_mesh_convergence_fos.png",
+            alt: "Mesh convergence of minimum safety factor",
+            caption: "Three-level quadratic mesh convergence (9, 7.2, and 5.76 mm) showing < 0.1% variation in safety factor."
+          }
+        ]
+      }
+    ];
+
+    const slideState = {};
+    let activeFilter = "all";
+    const activeViewers = [];
+
+    function disposeAllViewers() {
+      while (activeViewers.length > 0) {
+        const v = activeViewers.pop();
+        if (v && typeof v.dispose === "function") v.dispose();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    function createBrushedMetalTexture(baseHex, streakHex) {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        ctx.fillStyle = streakHex;
+        ctx.globalAlpha = 0.08 + ((y * 17) % 10) * 0.015;
+        ctx.fillRect(0, y, 256, 1);
+      }
+      ctx.globalAlpha = 1;
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      return tex;
+    }
+
+    function createCarbonWeaveTexture() {
+      const c = document.createElement("canvas");
+      c.width = 128;
+      c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#191919";
+      ctx.fillRect(0, 0, 128, 128);
+      const step = 16;
+      for (let y = 0; y < 128; y += step) {
+        for (let x = 0; x < 128; x += step) {
+          const even = ((x / step) + (y / step)) % 2 === 0;
+          ctx.fillStyle = even ? "#2f2f2f" : "#121212";
+          ctx.fillRect(x, y, step - 1, step - 1);
+          ctx.fillStyle = even ? "#404040" : "#222222";
+          ctx.fillRect(x + 2, y + 2, step - 5, step - 5);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      return tex;
+    }
+
+    function createLatheRingTexture() {
+      const c = document.createElement("canvas");
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#DECCA6";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#8C7B5B";
+      for (let r = 8; r < 128; r += 6) {
+        ctx.globalAlpha = 0.22;
+        ctx.beginPath();
+        ctx.arc(128, 128, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      return new THREE.CanvasTexture(c);
+    }
+
+    function buildEngineeringModel() {
+      const group = new THREE.Group();
+      const brushedTex = createBrushedMetalTexture("#CFC9BC", "#6E6A61");
+      const carbonTex = createCarbonWeaveTexture();
+      const champagneTex = createLatheRingTexture();
+
+      // Matte materials (metalness: 0, roughness: 1) so there are no specular reflections
+      const metalMat = new THREE.MeshStandardMaterial({
+        map: brushedTex,
+        metalness: 0,
+        roughness: 1.0
+      });
+      const carbonMat = new THREE.MeshStandardMaterial({
+        map: carbonTex,
+        metalness: 0,
+        roughness: 1.0
+      });
+      const accentMat = new THREE.MeshStandardMaterial({
+        map: champagneTex,
+        metalness: 0,
+        roughness: 1.0
+      });
+      const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x222222,
+        metalness: 0,
+        roughness: 1.0
+      });
+
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, 0.24, 36), metalMat);
+      base.position.y = -0.85;
+      group.add(base);
+
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI * 2;
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 6), darkMat);
+        bolt.position.set(Math.cos(angle) * 0.9, -0.7, Math.sin(angle) * 0.9);
+        group.add(bolt);
+      }
+
+      const waistPivot = new THREE.Group();
+      waistPivot.position.y = -0.5;
+      group.add(waistPivot);
+
+      const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.48, 32), darkMat);
+      waistPivot.add(turret);
+
+      const shoulderPivot = new THREE.Group();
+      shoulderPivot.position.set(0, 0.42, 0);
+      waistPivot.add(shoulderPivot);
+
+      const shoulderRing = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.72, 32), accentMat);
+      shoulderRing.rotation.z = Math.PI / 2;
+      shoulderPivot.add(shoulderRing);
+
+      const lowerLink = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.32, 0.36), carbonMat);
+      lowerLink.position.set(0, 0.66, 0);
+      shoulderPivot.add(lowerLink);
+
+      const elbowPivot = new THREE.Group();
+      elbowPivot.position.set(0, 1.32, 0);
+      shoulderPivot.add(elbowPivot);
+
+      const elbow = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.56, 32), metalMat);
+      elbow.rotation.z = Math.PI / 2;
+      elbowPivot.add(elbow);
+
+      const elbowCap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.6, 24), accentMat);
+      elbowCap.rotation.z = Math.PI / 2;
+      elbowPivot.add(elbowCap);
+
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 1.12, 24), metalMat);
+      forearm.rotation.z = -Math.PI / 2;
+      forearm.position.set(0.56, 0, 0);
+      elbowPivot.add(forearm);
+
+      const wristPivot = new THREE.Group();
+      wristPivot.position.set(1.12, 0, 0);
+      elbowPivot.add(wristPivot);
+
+      const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.24, 24), accentMat);
+      wrist.rotation.z = -Math.PI / 2;
+      wristPivot.add(wrist);
+
+      const jaw1 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.12), darkMat);
+      jaw1.position.set(0.22, 0, 0.09);
+      const jaw2 = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.12), darkMat);
+      jaw2.position.set(0.22, 0, -0.09);
+      wristPivot.add(jaw1, jaw2);
+
+      group.position.set(-0.25, -0.2, 0);
+
+      function update(t) {
+        waistPivot.rotation.y = Math.sin(t * 0.7) * 0.45;
+        shoulderPivot.rotation.z = -0.22 + Math.sin(t * 1.1) * 0.18;
+        elbowPivot.rotation.z = -0.25 + Math.cos(t * 1.1) * 0.24;
+        wristPivot.rotation.x = Math.sin(t * 1.6) * 0.45;
+        const grip = 0.065 + (Math.sin(t * 2.2) * 0.5 + 0.5) * 0.065;
+        jaw1.position.z = grip;
+        jaw2.position.z = -grip;
+      }
+      update(0);
+      return { group, update };
+    }
+
+    function addPartOutlines(root, lineColor) {
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: lineColor || 0x111111,
+        transparent: true,
+        opacity: 0.45
+      });
+      root.traverse((child) => {
+        if (child.isMesh && child.geometry && !child.userData.hasOutlines) {
+          const edges = new THREE.EdgesGeometry(child.geometry, 26);
+          const lines = new THREE.LineSegments(edges, edgeMat);
+          lines.userData.isOutline = true;
+          child.add(lines);
+          child.userData.hasOutlines = true;
+        }
+      });
+    }
+
+    function stripReflections(root) {
+      root.traverse((child) => {
+        if (child.isMesh && child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if ("metalness" in m) m.metalness = 0;
+            if ("roughness" in m) m.roughness = 1.0;
+            if ("envMap" in m) m.envMap = null;
+            if ("specular" in m && m.specular) m.specular.setHex(0x000000);
+            m.needsUpdate = true;
+          });
+        }
+      });
+    }
+
+    function mountModel3D(container, item) {
+      if (!container || typeof THREE === "undefined") return;
+      container.innerHTML = "";
+
+      const pal = PALETTES[currentPaletteIdx];
+      let isFocused = false;
+
+      const canvasWrap = document.createElement("div");
+      canvasWrap.className = "w-full h-full relative select-none cursor-pointer";
+      container.appendChild(canvasWrap);
+
+      // HUD overlay
+      const hud = document.createElement("div");
+      hud.className = "pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2";
+      hud.innerHTML = `
+        <span data-role="focus-hint" class="px-2.5 py-1 border font-mono-tech text-[11px]" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);">
+          Click model to orbit &amp; zoom
+        </span>
+        <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 ml-auto">
+          <button type="button" data-zoom="toggle-anim" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--bg-accent); border-color: var(--ink); color: var(--ink);" aria-label="Pause or play 3D model animation">Pause</button>
+          <button type="button" data-zoom="in" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="out" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Zoom out">&minus;</button>
+          <button type="button" data-zoom="reset" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Reset 3D view">Reset</button>
+        </div>
+      `;
+      container.appendChild(hud);
+
+      const focusHint = hud.querySelector('[data-role="focus-hint"]');
+
+      function setFocused(next) {
+        isFocused = next;
+        if (isFocused) {
+          canvasWrap.classList.remove("cursor-pointer");
+          canvasWrap.classList.add("cursor-grab");
+          canvasWrap.style.touchAction = "none";
+          focusHint.textContent = "Interactive: Drag to orbit · Scroll to zoom";
+          focusHint.style.backgroundColor = "var(--bg-accent)";
+        } else {
+          canvasWrap.classList.add("cursor-pointer");
+          canvasWrap.classList.remove("cursor-grab", "cursor-grabbing");
+          canvasWrap.style.touchAction = "pan-y";
+          focusHint.textContent = "Click model to orbit & zoom";
+          focusHint.style.backgroundColor = "var(--bg-page)";
+        }
+      }
+      setFocused(false);
+
+      const width = container.clientWidth || 640;
+      const height = container.clientHeight || 360;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      renderer.setClearColor(pal.sceneBg, 1);
+      canvasWrap.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+
+      // Even ambient lighting only (no directional lighting)
+      scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+
+      // Full flat base plane (solid from above, hidden when looking from underneath)
+      const platformY = -1.17;
+      const platformGroup = new THREE.Group();
+      const platformMat = new THREE.MeshStandardMaterial({
+        color: pal.platformColor,
+        metalness: 0,
+        roughness: 1.0,
+        side: THREE.FrontSide
+      });
+      const platformPlane = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), platformMat);
+      platformPlane.rotation.x = -Math.PI / 2;
+      platformPlane.position.y = platformY;
+      platformGroup.add(platformPlane);
+
+      let grid = new THREE.GridHelper(80, 80, pal.gridLine, pal.gridLine);
+      grid.position.y = platformY + 0.005;
+      grid.material.opacity = 0.18;
+      grid.material.transparent = true;
+      platformGroup.add(grid);
+      scene.add(platformGroup);
+
+      let proceduralRig = null;
+      let mixer = null;
+      let isAnimating = item && item.animate !== false;
+      const animBtn = hud.querySelector('[data-zoom="toggle-anim"]');
+      if (!isAnimating) animBtn.textContent = "Play";
+
+      let lookAtY = -0.25;
+      let targetTheta = 0.65;
+      let targetPhi = 1.14;
+      let targetRadius = 3.25;
+      let theta = targetTheta;
+      let phi = targetPhi;
+      let radius = targetRadius;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function updateCamera() {
+        theta += (targetTheta - theta) * 0.16;
+        phi += (targetPhi - phi) * 0.16;
+        radius += (targetRadius - radius) * 0.16;
+        camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
+        camera.position.y = lookAtY + radius * Math.cos(phi);
+        camera.position.z = radius * Math.sin(phi) * Math.cos(theta);
+        camera.lookAt(0, lookAtY, 0);
+      }
+
+      function handleLoadedGltf(gltf) {
+        const root = gltf.scene;
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 2.8 / maxDim;
+        root.scale.multiplyScalar(scale);
+        root.updateMatrixWorld(true);
+
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+        const scaledSize = scaledBox.getSize(new THREE.Vector3());
+
+        root.position.x -= scaledCenter.x;
+        root.position.z -= scaledCenter.z;
+        root.position.y += platformY - scaledBox.min.y;
+        lookAtY = platformY + scaledSize.y * 0.5;
+        updateCamera();
+        stripReflections(root);
+        addPartOutlines(root, pal.gridLine);
+        scene.add(root);
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(root);
+          gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
+        }
+      }
+
+      function removeFailedModelSlide() {
+        const pid = container.getAttribute("data-project-id");
+        const proj = PROJECTS.find((p) => p.id === pid);
+        if (proj) {
+          const idx = proj.media.indexOf(item);
+          if (idx !== -1) {
+            proj.media.splice(idx, 1);
+            slideState[pid] = 0;
+            renderProjects();
+            return;
+          }
+        }
+        container.innerHTML = "";
+      }
+
+      if (item && item.modelUrl && typeof THREE.GLTFLoader === "function") {
+        const loader = new THREE.GLTFLoader();
+        if (item.modelUrl.startsWith("data:")) {
+          try {
+            const b64 = item.modelUrl.split(",")[1];
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            loader.parse(bytes.buffer, "", handleLoadedGltf, removeFailedModelSlide);
+          } catch {
+            removeFailedModelSlide();
+          }
+        } else {
+          loader.load(item.modelUrl, handleLoadedGltf, undefined, removeFailedModelSlide);
+        }
+      } else if (item && item.modelUrl) {
+        removeFailedModelSlide();
+      } else {
+        proceduralRig = buildEngineeringModel();
+        addPartOutlines(proceduralRig.group, pal.gridLine);
+        scene.add(proceduralRig.group);
+      }
+
+      canvasWrap.addEventListener("pointerdown", (e) => {
+        if (!isFocused) {
+          setFocused(true);
+        }
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvasWrap.classList.add("cursor-grabbing");
+        canvasWrap.setPointerCapture(e.pointerId);
+      });
+
+      canvasWrap.addEventListener("pointermove", (e) => {
+        if (!isDragging || !isFocused) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetTheta -= dx * 0.009;
+        // Allow orbiting below the platform to inspect underneath
+        targetPhi = Math.max(0.15, Math.min(Math.PI - 0.15, targetPhi - dy * 0.009));
+      });
+
+      const endDrag = (e) => {
+        isDragging = false;
+        canvasWrap.classList.remove("cursor-grabbing");
+        if (e.pointerId !== undefined && canvasWrap.hasPointerCapture(e.pointerId)) {
+          canvasWrap.releasePointerCapture(e.pointerId);
+        }
+      };
+      canvasWrap.addEventListener("pointerup", endDrag);
+      canvasWrap.addEventListener("pointercancel", endDrag);
+
+      // Release focus when mouse leaves the 3D container (if not actively dragging)
+      container.addEventListener("mouseleave", () => {
+        if (!isDragging) setFocused(false);
+      });
+
+      // Release focus when clicking outside
+      const onDocPointerDown = (e) => {
+        if (!container.contains(e.target)) setFocused(false);
+      };
+      document.addEventListener("pointerdown", onDocPointerDown);
+
+      // Only intercept touch/wheel when focused so scrolling past never gets caught
+      canvasWrap.addEventListener("touchstart", (e) => {
+        if (isFocused) e.stopPropagation();
+      }, { passive: true });
+      canvasWrap.addEventListener("touchend", (e) => {
+        if (isFocused) e.stopPropagation();
+      }, { passive: true });
+
+      canvasWrap.addEventListener(
+        "wheel",
+        (e) => {
+          if (!isFocused) return; // Let page scroll naturally
+          e.preventDefault();
+          targetRadius = Math.max(1.5, Math.min(8.5, targetRadius + e.deltaY * 0.003));
+        },
+        { passive: false }
+      );
+
+      hud.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-zoom]");
+        if (!btn) return;
+        const mode = btn.getAttribute("data-zoom");
+        if (mode === "toggle-anim") {
+          isAnimating = !isAnimating;
+          btn.textContent = isAnimating ? "Pause" : "Play";
+        }
+        if (mode === "in") targetRadius = Math.max(1.5, targetRadius - 0.55);
+        if (mode === "out") targetRadius = Math.min(8.5, targetRadius + 0.55);
+        if (mode === "reset") {
+          targetTheta = 0.65;
+          targetPhi = 1.14;
+          targetRadius = 3.25;
+        }
+      });
+
+      const ro = new ResizeObserver(() => {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+      ro.observe(container);
+
+      let rafId = null;
+      const clock = new THREE.Clock();
+      let elapsed = 0;
+      function animate() {
+        rafId = requestAnimationFrame(animate);
+        const dt = clock.getDelta();
+
+        // Pause stops model animation while continuing turntable orbit
+        if (isAnimating) {
+          elapsed += dt;
+          if (proceduralRig) proceduralRig.update(elapsed);
+          if (mixer) mixer.update(dt);
+        }
+        if (!isDragging) {
+          targetTheta += 0.0015;
+        }
+
+        updateCamera();
+        // Solid base platform visible from above, hidden when looking from underneath
+        platformGroup.visible = camera.position.y >= platformY;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      activeViewers.push({
+        setTheme(newPal) {
+          renderer.setClearColor(newPal.sceneBg, 1);
+          platformMat.color.setHex(newPal.platformColor);
+          platformGroup.remove(grid);
+          grid = new THREE.GridHelper(80, 80, newPal.gridLine, newPal.gridLine);
+          grid.position.y = platformY + 0.005;
+          grid.material.opacity = 0.18;
+          grid.material.transparent = true;
+          platformGroup.add(grid);
+        },
+        dispose() {
+          if (rafId) cancelAnimationFrame(rafId);
+          ro.disconnect();
+          document.removeEventListener("pointerdown", onDocPointerDown);
+          renderer.dispose();
+        }
+      });
+    }
+
+    function buildPlaceholderMarkup(item) {
+      const isVideo = item.type === "video";
+      const isAnim = item.type === "animated";
+      const iconSvg = isVideo
+        ? `<svg class="w-10 h-10 sm:w-12 sm:h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+             <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" />
+             <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+           </svg>`
+        : isAnim
+        ? `<svg class="w-10 h-10 sm:w-12 sm:h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+             <rect x="3" y="4" width="18" height="16" rx="1.5" />
+             <path stroke-linecap="round" stroke-linejoin="round" d="M8 12a4 4 0 0 1 7.2-2.4M16 12a4 4 0 0 1-7.2 2.4" />
+           </svg>`
+        : `<svg class="w-10 h-10 sm:w-12 sm:h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+             <rect x="3" y="4" width="18" height="16" rx="1.5" />
+             <circle cx="8.5" cy="9.5" r="1.5" />
+             <path stroke-linecap="round" stroke-linejoin="round" d="M21 16l-5.5-5.5L7 19" />
+           </svg>`;
+
+      const tagText = isVideo
+        ? "Video Placeholder"
+        : isAnim
+        ? "Animated Image Placeholder"
+        : "Image Placeholder";
+
+      return `
+        <div class="w-full h-full placeholder-grid flex flex-col items-center justify-center p-6 text-center select-none" style="background-color: var(--bg-surface);">
+          <div class="border-[1.5px] theme-border px-6 py-5 sm:px-8 sm:py-6 max-w-md w-full flex flex-col items-center gap-2.5 shadow-sm" style="background-color: var(--bg-page);">
+            ${iconSvg}
+            <span class="accent-pill px-2 py-0.5 text-[11px] font-mono-tech uppercase tracking-wider">
+              ${tagText}
+            </span>
+            <div class="text-sm sm:text-base font-semibold">${escapeHtml(item.label || tagText)}</div>
+            <div class="font-mono-tech text-[11px] theme-text-soft px-2.5 py-1 border border-current/40 break-all" style="background-color: var(--bg-muted);">
+              ${escapeHtml(item.src)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getBadgeLabel(type) {
+      if (type === "video") return "VIDEO";
+      if (type === "animated") return "ANIMATED";
+      if (type === "model3d") return "3D MODEL";
+      return "IMAGE";
+    }
+
+    function renderProjects() {
+      disposeAllViewers();
+      const container = document.getElementById("projects-container");
+      const filtered = activeFilter === "all"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeFilter);
+
+      container.innerHTML = filtered
+        .map((project, pIdx) => {
+          if (slideState[project.id] === undefined) slideState[project.id] = 0;
+          const currentIdx = Math.min(slideState[project.id], project.media.length - 1);
+          slideState[project.id] = currentIdx;
+          const activeMedia = project.media[currentIdx];
+
+          const slidesHtml = project.media
+            .map((item, idx) => {
+              if (item.type === "model3d") {
+                return `<div class="gallery-slide" data-slide-index="${idx}"><div class="w-full h-full relative" data-model3d-slot data-project-id="${project.id}"></div></div>`;
+              }
+              if (item.placeholder) {
+                return `<div class="gallery-slide" data-slide-index="${idx}">${buildPlaceholderMarkup(item)}</div>`;
+              }
+              const isLoopVideo = (item.type === "animated" && (item.isVideo || /\.(mp4|webm|mov)$/i.test(item.src))) || (item.type === "video" && item.autoplay);
+              if (isLoopVideo) {
+                return `
+                  <div class="gallery-slide" data-slide-index="${idx}">
+                    <video
+                      src="${escapeHtml(item.src)}"
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      aria-label="${escapeHtml(item.alt || project.title)}"
+                    ></video>
+                  </div>
+                `;
+              }
+              if (item.type === "video") {
+                return `
+                  <div class="gallery-slide" data-slide-index="${idx}">
+                    <video
+                      src="${escapeHtml(item.src)}"
+                      controls
+                      playsinline
+                      preload="metadata"
+                      aria-label="${escapeHtml(item.alt || project.title)}"
+                    ></video>
+                  </div>
+                `;
+              }
+              const fitStyle = item.fit === "contain" ? 'style="object-fit: contain; background: #ffffff; padding: 12px;"' : "";
+              return `
+                <div class="gallery-slide" data-slide-index="${idx}">
+                  <img
+                    src="${escapeHtml(item.src)}"
+                    alt="${escapeHtml(item.alt || project.title)}"
+                    loading="lazy"
+                    ${fitStyle}
+                  />
+                </div>
+              `;
+            })
+            .join("");
+
+          const thumbsHtml = project.media
+            .map((item, idx) => {
+              const isActive = idx === currentIdx ? "active" : "";
+              if (item.placeholder || item.type === "video" || item.type === "model3d" || item.type === "animated") {
+                const badge = item.type === "video" ? "VID" : item.type === "model3d" ? "3D" : item.type === "animated" ? "GIF" : "IMG";
+                if (!item.placeholder && item.type === "animated" && !item.isVideo && !/\.(mp4|webm|mov)$/i.test(item.src)) {
+                  return `
+                    <button
+                      type="button"
+                      class="thumb-btn ${isActive} relative w-16 h-10 overflow-hidden shrink-0"
+                      data-action="goto"
+                      data-project="${project.id}"
+                      data-index="${idx}"
+                      aria-label="View animated slide ${idx + 1}"
+                    >
+                      <img src="${escapeHtml(item.src)}" alt="" class="w-full h-full object-cover" />
+                    </button>
+                  `;
+                }
+                return `
+                  <button
+                    type="button"
+                    class="thumb-btn ${isActive} relative w-16 h-10 overflow-hidden shrink-0 flex items-center justify-center"
+                    data-action="goto"
+                    data-project="${project.id}"
+                    data-index="${idx}"
+                    aria-label="View slide ${idx + 1}"
+                  >
+                    <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-tight flex items-center gap-1">
+                      ${item.type === "video" ? '<svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' : ""}
+                      ${badge} ${idx + 1}
+                    </span>
+                  </button>
+                `;
+              }
+              return `
+                <button
+                  type="button"
+                  class="thumb-btn ${isActive} relative w-16 h-10 overflow-hidden shrink-0"
+                  data-action="goto"
+                  data-project="${project.id}"
+                  data-index="${idx}"
+                  aria-label="View image slide ${idx + 1}"
+                >
+                  <img src="${escapeHtml(item.src)}" alt="" class="w-full h-full object-cover" />
+                </button>
+              `;
+            })
+            .join("");
+
+          const specsHtml = project.specs
+            .map(
+              (s) => `
+                <div class="border-b border-current/25 py-2 flex items-baseline justify-between gap-3 text-sm">
+                  <span class="font-mono-tech text-xs uppercase theme-text-soft">${escapeHtml(s.label)}</span>
+                  <span class="font-medium text-right">${escapeHtml(s.value)}</span>
+                </div>
+              `
+            )
+            .join("");
+
+          const tagsHtml = project.tags
+            .map(
+              (t) => `<span class="px-2 py-0.5 text-[11px] font-mono-tech border theme-border" style="background-color: var(--bg-page);">${escapeHtml(t)}</span>`
+            )
+            .join("");
+
+          return `
+            <article id="${project.id}" class="project-card-blur" data-project-id="${project.id}">
+              <!-- Project Header -->
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="accent-pill px-2 py-0.5 text-xs font-mono-tech font-medium">PROJECT ${escapeHtml(project.number)}</span>
+                    <span class="font-mono-tech text-xs theme-text-soft">${escapeHtml(project.year)} &middot; ${escapeHtml(project.category)}</span>
+                  </div>
+                  <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">${escapeHtml(project.title)}</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${tagsHtml}
+                  <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1 text-xs font-mono-tech uppercase inline-flex items-center min-h-[30px]">
+                    Repo &nearr;
+                  </a>
+                </div>
+              </div>
+
+              <!-- Sliding Gallery -->
+              <div class="surface-card overflow-hidden" tabindex="0" data-gallery-root="${project.id}" aria-label="${escapeHtml(project.title)} media gallery">
+                <div class="relative aspect-video w-full overflow-hidden border-b-[1.5px] theme-border" style="background-color: var(--bg-surface);">
+                  <div class="gallery-track" style="transform: translateX(-${currentIdx * 100}%);">
+                    ${slidesHtml}
+                  </div>
+
+                  <!-- Prev / Next Arrows -->
+                  <button
+                    type="button"
+                    data-action="prev"
+                    data-project="${project.id}"
+                    aria-label="Previous slide"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base"
+                  >&larr;</button>
+                  <button
+                    type="button"
+                    data-action="next"
+                    data-project="${project.id}"
+                    aria-label="Next slide"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base"
+                  >&rarr;</button>
+
+                </div>
+
+                <!-- Per-Slide Caption Bar -->
+                <div class="p-3.5 sm:p-4 border-b-[1.5px] theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: var(--bg-surface);">
+                  <div class="flex items-start sm:items-center gap-3 min-w-0">
+                    <span class="shrink-0 px-2 py-0.5 text-[11px] font-mono-tech uppercase theme-badge-solid" data-role="type-badge">
+                      ${getBadgeLabel(activeMedia.type)}
+                    </span>
+                    <p class="text-sm leading-snug" data-role="caption">
+                      ${escapeHtml(activeMedia.caption)}
+                    </p>
+                  </div>
+                  <span class="font-mono-tech text-xs shrink-0 theme-text-soft" data-role="counter">
+                    ${String(currentIdx + 1).padStart(2, "0")} / ${String(project.media.length).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <!-- Thumbnail Strip -->
+                <div class="p-2.5 muted-surface flex items-center gap-2 overflow-x-auto">
+                  ${thumbsHtml}
+                </div>
+              </div>
+
+              <!-- Make & Project Description -->
+              <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 space-y-4">
+                  <div>
+                    <h4 class="font-mono-tech text-xs uppercase tracking-wider theme-text-soft mb-1.5">Project Overview</h4>
+                    <p class="text-sm sm:text-base leading-relaxed">${escapeHtml(project.overview)}</p>
+                  </div>
+                  <div>
+                    <h4 class="font-mono-tech text-xs uppercase tracking-wider theme-text-soft mb-1.5">Make &amp; Fabrication Notes</h4>
+                    <p class="text-sm sm:text-base leading-relaxed theme-text-soft">${escapeHtml(project.makeDescription)}</p>
+                  </div>
+                </div>
+                <div class="lg:col-span-5">
+                  <div class="p-4 sm:p-5 h-full border-[1.5px] theme-border" style="background-color: var(--bg-page);">
+                    <h4 class="font-mono-tech text-xs uppercase tracking-wider pb-2 border-b-[1.5px] theme-border mb-2">Build Specifications</h4>
+                    <div>${specsHtml}</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      attachTouchSwipe();
+      document.querySelectorAll("[data-model3d-slot]").forEach((slot) => {
+        const pid = slot.getAttribute("data-project-id");
+        const slideEl = slot.closest("[data-slide-index]");
+        const idx = slideEl ? Number(slideEl.getAttribute("data-slide-index")) : 0;
+        const proj = PROJECTS.find((p) => p.id === pid);
+        const mediaItem = proj && proj.media[idx] ? proj.media[idx] : {};
+        mountModel3D(slot, mediaItem);
+      });
+    }
+
+    function updateGallery(projectId, nextIndex) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const total = project.media.length;
+      const wrapped = ((nextIndex % total) + total) % total;
+      slideState[projectId] = wrapped;
+
+      const root = document.querySelector(`[data-gallery-root="${projectId}"]`);
+      if (!root) return;
+
+      root.querySelectorAll("video[controls]").forEach((v) => {
+        if (!v.paused) v.pause();
+      });
+
+      const track = root.querySelector(".gallery-track");
+      track.style.transform = `translateX(-${wrapped * 100}%)`;
+
+      const item = project.media[wrapped];
+      root.querySelector('[data-role="caption"]').textContent = item.caption;
+      root.querySelector('[data-role="type-badge"]').textContent = getBadgeLabel(item.type);
+      root.querySelector('[data-role="counter"]').textContent = `${String(wrapped + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+      root.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === wrapped);
+      });
+    }
+
+    function attachTouchSwipe() {
+      document.querySelectorAll("[data-gallery-root]").forEach((root) => {
+        let startX = 0;
+        root.addEventListener(
+          "touchstart",
+          (e) => {
+            startX = e.changedTouches[0].clientX;
+          },
+          { passive: true }
+        );
+        root.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) < 40) return;
+            const pid = root.getAttribute("data-gallery-root");
+            const cur = slideState[pid] || 0;
+            updateGallery(pid, dx < 0 ? cur + 1 : cur - 1);
+          },
+          { passive: true }
+        );
+      });
+    }
+
+    function populateProjectSelector() {
+      const select = document.getElementById("tester-project");
+      select.innerHTML = PROJECTS.map(
+        (p) => `<option value="${p.id}">${escapeHtml(p.number)} — ${escapeHtml(p.title)}</option>`
+      ).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year-span").textContent = new Date().getFullYear();
+      applyPalette(0);
+      renderProjects();
+      populateProjectSelector();
+
+      document.getElementById("projects-container").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const pid = btn.getAttribute("data-project");
+        const cur = slideState[pid] || 0;
+
+        if (action === "prev") updateGallery(pid, cur - 1);
+        if (action === "next") updateGallery(pid, cur + 1);
+        if (action === "goto") updateGallery(pid, Number(btn.getAttribute("data-index")));
+      });
+
+      document.getElementById("projects-container").addEventListener("keydown", (e) => {
+        const root = e.target.closest("[data-gallery-root]");
+        if (!root) return;
+        const pid = root.getAttribute("data-gallery-root");
+        const cur = slideState[pid] || 0;
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          updateGallery(pid, cur + 1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          updateGallery(pid, cur - 1);
+        }
+      });
+
+      document.getElementById("filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects();
+      });
+
+      document.getElementById("copy-email-btn").addEventListener("click", async () => {
+        const email = "charliesmith20107@gmail.com";
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(`Copied ${email}`);
+        } catch {
+          showToast(email);
+        }
+      });
+
+      const testerModal = document.getElementById("media-tester-modal");
+      document.getElementById("open-media-tester-btn").addEventListener("click", () => {
+        testerModal.classList.remove("hidden");
+      });
+      document.getElementById("media-tester-close").addEventListener("click", () => {
+        testerModal.classList.add("hidden");
+      });
+      document.getElementById("media-tester-cancel").addEventListener("click", () => {
+        testerModal.classList.add("hidden");
+      });
+      testerModal.addEventListener("click", (e) => {
+        if (e.target === testerModal) testerModal.classList.add("hidden");
+      });
+
+      document.getElementById("media-tester-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pid = document.getElementById("tester-project").value;
+        const fileInput = document.getElementById("tester-file");
+        const caption = document.getElementById("tester-caption").value.trim();
+        const autoplayChecked = document.getElementById("tester-autoplay").checked;
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        const project = PROJECTS.find((p) => p.id === pid);
+        if (!project) return;
+
+        const objectUrl = URL.createObjectURL(file);
+        const lowerName = file.name.toLowerCase();
+        const isModel3D = lowerName.endsWith(".glb") || lowerName.endsWith(".gltf");
+        const isVideo = !isModel3D && file.type.startsWith("video/");
+        const isGifOrAnim = !isModel3D && !isVideo && (lowerName.endsWith(".gif") || lowerName.endsWith(".webp"));
+
+        if (isModel3D) {
+          project.media.push({
+            type: "model3d",
+            modelUrl: objectUrl,
+            animate: true,
+            label: file.name,
+            caption
+          });
+        } else if ((isVideo && autoplayChecked) || isGifOrAnim) {
+          project.media.push({
+            type: "animated",
+            placeholder: false,
+            isVideo: isVideo,
+            src: objectUrl,
+            alt: caption,
+            caption
+          });
+        } else {
+          project.media.push({
+            type: isVideo ? "video" : "image",
+            placeholder: false,
+            src: objectUrl,
+            alt: caption,
+            caption
+          });
+        }
+
+        slideState[pid] = project.media.length - 1;
+        if (activeFilter !== "all" && activeFilter !== project.category) {
+          activeFilter = "all";
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+          });
+        }
+        renderProjects();
+        testerModal.classList.add("hidden");
+        e.target.reset();
+        document.getElementById(pid)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast(`Added ${isModel3D ? "3D model" : isVideo ? "video" : isGifOrAnim ? "animated image" : "image"} to ${project.title}`);
+      });
+    });
+  </script>
+</body>
+</html>
