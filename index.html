@@ -189,14 +189,6 @@
         <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="open-media-tester-btn" type="button" class="btn-secondary px-3 py-1.5 text-xs font-medium rounded-sm flex items-center gap-1.5 min-h-[36px]">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          <span>Test Media</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -304,38 +296,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- Local Media Tester Modal -->
-  <div id="media-tester-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Test Local Media">
-    <div class="w-full max-w-md border-2 theme-border p-5 sm:p-6" style="background-color: var(--bg-page);">
-      <div class="flex items-center justify-between pb-3 border-b theme-border mb-4">
-        <h3 class="text-base font-bold">Test Local Media or 3D Model</h3>
-        <button id="media-tester-close" type="button" class="btn-secondary px-2.5 py-1 text-xs font-mono-tech min-h-[32px]">&times;</button>
-      </div>
-      <form id="media-tester-form" class="space-y-4">
-        <div>
-          <label for="tester-project" class="block text-xs font-mono-tech uppercase mb-1">Target Project</label>
-          <select id="tester-project" class="w-full border theme-border px-3 py-2 text-sm" style="background-color: var(--bg-surface);"></select>
-        </div>
-        <div>
-          <label for="tester-file" class="block text-xs font-mono-tech uppercase mb-1">Choose Image, GIF/WebP, Video, or .GLB/.GLTF</label>
-          <input id="tester-file" type="file" accept="image/*,video/*,.glb,.gltf" required class="w-full text-xs border theme-border p-2" style="background-color: var(--bg-surface);" />
-        </div>
-        <label class="flex items-center gap-2 text-xs font-mono-tech cursor-pointer">
-          <input id="tester-autoplay" type="checkbox" checked class="w-4 h-4 accent-black" />
-          <span>Autoplay &amp; loop if video / animated</span>
-        </label>
-        <div>
-          <label for="tester-caption" class="block text-xs font-mono-tech uppercase mb-1">Slide Caption</label>
-          <input id="tester-caption" type="text" placeholder="e.g., Bench test at 24V under 1.5 kg load" required class="w-full border theme-border px-3 py-2 text-sm" style="background-color: var(--bg-surface);" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="media-tester-cancel" type="button" class="btn-secondary px-4 py-2 text-xs font-mono-tech uppercase min-h-[38px]">Cancel</button>
-          <button type="submit" class="btn-primary px-4 py-2 text-xs font-mono-tech uppercase min-h-[38px]">Add to Gallery</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 text-xs font-mono-tech border shadow-lg theme-badge-solid" style="border-color: var(--bg-accent);"></div>
@@ -1354,18 +1314,10 @@
       });
     }
 
-    function populateProjectSelector() {
-      const select = document.getElementById("tester-project");
-      select.innerHTML = PROJECTS.map(
-        (p) => `<option value="${p.id}">${escapeHtml(p.number)} — ${escapeHtml(p.title)}</option>`
-      ).join("");
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("year-span").textContent = new Date().getFullYear();
       applyPalette(0);
       renderProjects();
-      populateProjectSelector();
 
       document.getElementById("projects-container").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-action]");
@@ -1421,78 +1373,6 @@
         }
       });
 
-      const testerModal = document.getElementById("media-tester-modal");
-      document.getElementById("open-media-tester-btn").addEventListener("click", () => {
-        testerModal.classList.remove("hidden");
-      });
-      document.getElementById("media-tester-close").addEventListener("click", () => {
-        testerModal.classList.add("hidden");
-      });
-      document.getElementById("media-tester-cancel").addEventListener("click", () => {
-        testerModal.classList.add("hidden");
-      });
-      testerModal.addEventListener("click", (e) => {
-        if (e.target === testerModal) testerModal.classList.add("hidden");
-      });
-
-      document.getElementById("media-tester-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const pid = document.getElementById("tester-project").value;
-        const fileInput = document.getElementById("tester-file");
-        const caption = document.getElementById("tester-caption").value.trim();
-        const autoplayChecked = document.getElementById("tester-autoplay").checked;
-        const file = fileInput.files[0];
-        if (!file) return;
-
-        const project = PROJECTS.find((p) => p.id === pid);
-        if (!project) return;
-
-        const objectUrl = URL.createObjectURL(file);
-        const lowerName = file.name.toLowerCase();
-        const isModel3D = lowerName.endsWith(".glb") || lowerName.endsWith(".gltf");
-        const isVideo = !isModel3D && file.type.startsWith("video/");
-        const isGifOrAnim = !isModel3D && !isVideo && (lowerName.endsWith(".gif") || lowerName.endsWith(".webp"));
-
-        if (isModel3D) {
-          project.media.push({
-            type: "model3d",
-            modelUrl: objectUrl,
-            animate: true,
-            label: file.name,
-            caption
-          });
-        } else if ((isVideo && autoplayChecked) || isGifOrAnim) {
-          project.media.push({
-            type: "animated",
-            placeholder: false,
-            isVideo: isVideo,
-            src: objectUrl,
-            alt: caption,
-            caption
-          });
-        } else {
-          project.media.push({
-            type: isVideo ? "video" : "image",
-            placeholder: false,
-            src: objectUrl,
-            alt: caption,
-            caption
-          });
-        }
-
-        slideState[pid] = project.media.length - 1;
-        if (activeFilter !== "all" && activeFilter !== project.category) {
-          activeFilter = "all";
-          document.querySelectorAll(".filter-btn").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-filter") === "all");
-          });
-        }
-        renderProjects();
-        testerModal.classList.add("hidden");
-        e.target.reset();
-        document.getElementById(pid)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        showToast(`Added ${isModel3D ? "3D model" : isVideo ? "video" : isGifOrAnim ? "animated image" : "image"} to ${project.title}`);
-      });
     });
   </script>
 </body>
