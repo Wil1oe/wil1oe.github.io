@@ -53,7 +53,7 @@ Put files in `assets/<project-name>/` and reference them by relative path. Paths
 
 | Type | Example | Notes |
 |---|---|---|
-| Image | `{ type: "image", src: "assets/x/a.png", alt: "...", caption: "..." }` | Fills the frame and is cropped to 16:9. Add `fit: "contain"` to show the whole image on white, which suits drawings and schematics. |
+| Image | `{ type: "image", src: "assets/x/a.png", alt: "...", caption: "..." }` | Fills the frame and is cropped to 16:9. Add `fit: "contain"` to show the whole image on white, which suits drawings and schematics. With `fit: "contain"`, add `background: "#14171c"` to fill the space around the image with another colour, such as the image's own edge colour for a dark screenshot. |
 | GIF or looping clip | `{ type: "animated", src: "assets/x/spin.mp4", caption: "..." }` | GIF/WebP shows as an image. MP4/WebM/MOV plays muted on a loop. |
 | Video with controls | `{ type: "video", src: "assets/x/demo.mp4", caption: "..." }` | Add `autoplay: true` to make it a muted loop instead. |
 | 3D model | `{ type: "model3d", modelUrl: "assets/x/part.glb", animate: true, caption: "..." }` | Scaled and centred automatically, with outlines added. Any animations in the GLB play. |

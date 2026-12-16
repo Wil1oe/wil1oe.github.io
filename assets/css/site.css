@@ -104,6 +104,22 @@ body {
   height: 100%;
 }
 
+/* Gallery arrows: on devices with a mouse, show them only while the pointer is
+   over the media or the gallery has keyboard focus. Touch screens always show them. */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-arrow {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .gallery-frame:hover .gallery-arrow,
+  [data-gallery-root]:focus-visible .gallery-arrow,
+  [data-gallery-root]:has(.gallery-arrow:focus-visible) .gallery-arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 .gallery-slide {
   flex: 0 0 100%;
   width: 100%;
