@@ -1110,7 +1110,7 @@
             .map(
               (s) => `
                 <div class="border-b border-current/25 py-2 flex items-baseline justify-between gap-3 text-sm">
-                  <span class="font-mono-tech text-xs uppercase theme-text-soft">${escapeHtml(s.label)}</span>
+                  <span class="font-mono-tech text-xs uppercase theme-text-soft shrink-0">${escapeHtml(s.label)}</span>
                   <span class="font-medium text-right">${escapeHtml(s.value)}</span>
                 </div>
               `
@@ -1163,14 +1163,14 @@
                     data-action="prev"
                     data-project="${project.id}"
                     aria-label="Previous slide"
-                    class="gallery-arrow absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base"
+                    class="gallery-arrow absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary hidden sm:flex items-center justify-center font-mono-tech text-base"
                   >&larr;</button>
                   <button
                     type="button"
                     data-action="next"
                     data-project="${project.id}"
                     aria-label="Next slide"
-                    class="gallery-arrow absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary flex items-center justify-center font-mono-tech text-base"
+                    class="gallery-arrow absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 btn-secondary hidden sm:flex items-center justify-center font-mono-tech text-base"
                   >&rarr;</button>` : ""}
 
                 </div>
@@ -1185,9 +1185,13 @@
                       ${escapeHtml(activeMedia.caption)}
                     </p>
                   </div>
-                  <span class="font-mono-tech text-xs shrink-0 theme-text-soft" data-role="counter">
-                    ${String(currentIdx + 1).padStart(2, "0")} / ${String(project.media.length).padStart(2, "0")}
-                  </span>
+                  <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                    ${project.media.length > 1 ? `<button type="button" data-action="prev" data-project="${project.id}" aria-label="Previous slide" class="sm:hidden w-10 h-9 btn-secondary flex items-center justify-center font-mono-tech text-base">&larr;</button>` : ""}
+                    <span class="font-mono-tech text-xs shrink-0 theme-text-soft" data-role="counter">
+                      ${String(currentIdx + 1).padStart(2, "0")} / ${String(project.media.length).padStart(2, "0")}
+                    </span>
+                    ${project.media.length > 1 ? `<button type="button" data-action="next" data-project="${project.id}" aria-label="Next slide" class="sm:hidden w-10 h-9 btn-secondary flex items-center justify-center font-mono-tech text-base">&rarr;</button>` : ""}
+                  </div>
                 </div>
 
                 <!-- Thumbnail Strip -->

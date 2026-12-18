@@ -73,7 +73,7 @@ body {
 .project-card-blur {
   background-color: var(--bg-surface);
   border: 1.5px solid var(--line);
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -295,3 +295,18 @@ body {
 .gallery-slide .titlecard-shot-1 { right: 27cqw;  top: 28cqw; width: 24cqw; z-index: 3; }
 .gallery-slide .titlecard-shot-2 { right: 2.5cqw; top: 30cqw; width: 26cqw; z-index: 3; }
 .gallery-slide .titlecard-shot-3 { right: 20cqw;  top: 2cqw;  width: 16cqw; z-index: 0; }
+
+/* Narrow title cards (phones): keep the kicker and title, drop the small text,
+   and let the screenshots fill the right side. */
+@container (max-width: 560px) {
+  .titlecard-text { left: 6cqw; width: 44cqw; }
+  .titlecard-kicker { font-size: 2.3cqw; padding: 0.6cqw 1.2cqw; margin-bottom: 2.4cqw; white-space: nowrap; }
+  .titlecard-title { font-size: 9cqw; }
+  .titlecard-subtitle,
+  .titlecard-stats { display: none; }
+  .titlecard-rule { margin: 3cqw 0 0; height: 0.6cqw; width: 12cqw; }
+  .gallery-slide .titlecard-shot { box-shadow: 0 1cqw 2cqw rgba(58, 46, 35, 0.2); }
+  .gallery-slide .titlecard-shot-0 { right: 3cqw; top: 6cqw;  width: 46cqw; }
+  .gallery-slide .titlecard-shot-1 { right: 22cqw; top: 30cqw; width: 28cqw; }
+  .gallery-slide .titlecard-shot-2 { right: 2cqw; top: 32cqw; width: 28cqw; }
+}

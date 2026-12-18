@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#12313A" stroke-width="1" stroke-opacity="0.12"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#3a2e23" stroke-width="1" stroke-opacity="0.06"/>
     </pattern>
   </defs>
-  <rect width="1280" height="720" fill="#D5D0C4"/>
+  <rect width="1280" height="720" fill="#eee5d6"/>
   <rect width="1280" height="720" fill="url(#grid)"/>
 
   <!-- Decorative FEA Mesh / Truss Vector Graphic (Right Side) -->
-  <g transform="translate(700, 110)" stroke="#12313A" stroke-width="2" fill="none">
+  <g transform="translate(700, 110)" stroke="#3a2e23" stroke-width="2" fill="none">
     <!-- Outer frame -->
-    <polygon points="80,380 220,120 460,80 500,320 320,440" fill="#9CA5B1" fill-opacity="0.45"/>
+    <polygon points="80,380 220,120 460,80 500,320 320,440" fill="#c9baa1" fill-opacity="0.45"/>
     <!-- Internal triangulation -->
     <line x1="80" y1="380" x2="290" y2="260"/>
     <line x1="220" y1="120" x2="290" y2="260"/>
@@ -20,39 +20,40 @@
     <line x1="220" y1="120" x2="320" y2="440" stroke-dasharray="6 6" stroke-opacity="0.5"/>
     <line x1="80" y1="380" x2="460" y2="80" stroke-dasharray="6 6" stroke-opacity="0.5"/>
     <!-- Stress / Pareto optimization curve -->
-    <path d="M 90 460 Q 220 440 310 330 T 510 110" stroke="#12313A" stroke-width="3.5"/>
+    <path d="M 90 460 Q 220 440 310 330 T 510 110" stroke="#b4672a" stroke-width="3.5"/>
     <!-- Nodes -->
-    <circle cx="80" cy="380" r="7" fill="#D5D0C4"/>
-    <circle cx="220" cy="120" r="7" fill="#D5D0C4"/>
-    <circle cx="460" cy="80" r="7" fill="#D5D0C4"/>
-    <circle cx="500" cy="320" r="7" fill="#D5D0C4"/>
-    <circle cx="320" cy="440" r="7" fill="#D5D0C4"/>
-    <circle cx="290" cy="260" r="9" fill="#877C73"/>
-    <circle cx="310" cy="330" r="7" fill="#12313A"/>
+    <circle cx="80" cy="380" r="7" fill="#faf5ea"/>
+    <circle cx="220" cy="120" r="7" fill="#faf5ea"/>
+    <circle cx="460" cy="80" r="7" fill="#faf5ea"/>
+    <circle cx="500" cy="320" r="7" fill="#faf5ea"/>
+    <circle cx="320" cy="440" r="7" fill="#faf5ea"/>
+    <circle cx="290" cy="260" r="9" fill="#a8987f"/>
+    <circle cx="310" cy="330" r="7" fill="#a4452a" stroke="#a4452a"/>
   </g>
 
   <!-- Left Title Block -->
-  <rect x="80" y="130" width="180" height="34" fill="#12313A"/>
-  <text x="170" y="152" font-family="monospace" font-size="15" font-weight="bold" fill="#D5D0C4" text-anchor="middle" letter-spacing="2">FREECAD WORKBENCH</text>
+  <rect x="80" y="130" width="180" height="34" fill="#a4452a"/>
+  <text x="170" y="152" font-family="monospace" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">FREECAD WORKBENCH</text>
 
-  <text x="80" y="255" font-family="sans-serif" font-size="96" font-weight="800" fill="#12313A" letter-spacing="-2">OptiFEM</text>
-  <text x="80" y="310" font-family="sans-serif" font-size="28" font-weight="500" fill="#44474D">Parametric FEA Design Optimization</text>
-  <line x1="80" y1="345" x2="600" y2="345" stroke="#12313A" stroke-width="2"/>
+  <text x="80" y="255" font-family="sans-serif" font-size="96" font-weight="800" fill="#3a2e23" letter-spacing="-2">OptiFEM</text>
+  <text x="80" y="310" font-family="sans-serif" font-size="28" font-weight="500" fill="#857260">Parametric FEA Design Optimization</text>
+  <line x1="80" y1="345" x2="600" y2="345" stroke="#dccdb5" stroke-width="2"/>
+  <line x1="80" y1="345" x2="180" y2="345" stroke="#b4672a" stroke-width="3"/>
 
-  <text x="80" y="390" font-family="monospace" font-size="18" fill="#12313A">CalculiX ccx  ·  gmsh  ·  Kriging + NSGA-II</text>
+  <text x="80" y="390" font-family="monospace" font-size="18" fill="#3a2e23">CalculiX ccx  ·  gmsh  ·  Kriging + NSGA-II</text>
 
   <!-- Metric Pills -->
   <g transform="translate(80, 445)">
-    <rect x="0" y="0" width="165" height="82" fill="#9CA5B1" stroke="#12313A" stroke-width="2"/>
-    <text x="18" y="30" font-family="monospace" font-size="12" fill="#12313A">MASS REDUCTION</text>
-    <text x="18" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#12313A">-31%</text>
+    <rect x="0" y="0" width="165" height="82" fill="#faf5ea" stroke="#dccdb5" stroke-width="2"/>
+    <text x="18" y="30" font-family="monospace" font-size="12" fill="#857260">MASS REDUCTION</text>
+    <text x="18" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#3a2e23">-31%</text>
 
-    <rect x="185" y="0" width="165" height="82" fill="#9CA5B1" stroke="#12313A" stroke-width="2"/>
-    <text x="203" y="30" font-family="monospace" font-size="12" fill="#12313A">SAFETY FACTOR</text>
-    <text x="203" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#12313A">2.03</text>
+    <rect x="185" y="0" width="165" height="82" fill="#faf5ea" stroke="#dccdb5" stroke-width="2"/>
+    <text x="203" y="30" font-family="monospace" font-size="12" fill="#857260">SAFETY FACTOR</text>
+    <text x="203" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#3a2e23">2.03</text>
 
-    <rect x="370" y="0" width="165" height="82" fill="#9CA5B1" stroke="#12313A" stroke-width="2"/>
-    <text x="388" y="30" font-family="monospace" font-size="12" fill="#12313A">TEST SUITE</text>
-    <text x="388" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#12313A">~2,100</text>
+    <rect x="370" y="0" width="165" height="82" fill="#faf5ea" stroke="#dccdb5" stroke-width="2"/>
+    <text x="388" y="30" font-family="monospace" font-size="12" fill="#857260">TEST SUITE</text>
+    <text x="388" y="64" font-family="sans-serif" font-size="28" font-weight="700" fill="#3a2e23">~2,100</text>
   </g>
 </svg>
