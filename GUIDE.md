@@ -29,7 +29,9 @@ Copy an existing entry in `PROJECTS` and change the fields:
   year: "2027",
   category: "Robotics",          // must match a filter button exactly
   tags: ["STM32", "PID"],
-  repoUrl: "https://github.com/Wil1oe/...",
+  repoUrl: "https://github.com/Wil1oe/...",   // one "Repo" button
+  // or, for several buttons, use repos instead of repoUrl:
+  // repos: [ { label: "Firmware", url: "..." }, { label: "Web UI", url: "..." } ],
   overview: "Short plain-text summary.",
   makeDescription: "How it was built.",
   specs: [ { label: "MCU", value: "STM32F4" } ],
@@ -58,8 +60,9 @@ Put files in `assets/<project-name>/` and reference them by relative path. Paths
 | Video with controls | `{ type: "video", src: "assets/x/demo.mp4", caption: "..." }` | Add `autoplay: true` to make it a muted loop instead. |
 | 3D model | `{ type: "model3d", modelUrl: "assets/x/part.glb", animate: true, caption: "..." }` | Scaled and centred automatically, with outlines added. Any animations in the GLB play. |
 | Placeholder | add `placeholder: true` to an image or video slide | Shows a grid box with the file path, for media you haven't made yet. |
+| Title card | `{ type: "titlecard", kicker: "...", title: "...", subtitle: "...", stats: [ { label: "...", value: "..." } ], images: ["a.jpg", "b.jpg", "c.jpg"], caption: "..." }` | Built in the page: text on the left and up to 4 overlapping screenshots on the right. Its look is set by the `.titlecard` styles in `site.css`. |
 
-The first item in `media` is the slide that shows first. Captions appear in the bar under the gallery. Thumbnails are made automatically: real images show a small preview, and other types show a label like "3D 1" or "VID 2".
+The first item in `media` is the slide that shows first. Captions appear in the bar under the gallery. Thumbnails are made automatically: real images show a small preview, and other types show a label like "3D 1" or "VID 2". With only one item, the gallery has no arrows. With a mouse, the arrows show only while the pointer is over the media.
 
 ## Previewing and publishing
 
@@ -120,4 +123,6 @@ If photos don't appear after a push, check the repo's **Actions** tab for a fail
 
 ## Changing colours
 
-The colours are set in two places that need to match: the `:root` CSS variables at the top of `assets/css/site.css`, and the `PALETTES` entry in the script, which also sets the 3D scene background and grid. The "CS" logo in the header and `favicon.svg` have the colours written in directly, so change those too.
+The site uses the same warm paper palette as the Coil Winder Web UI. Every colour is a CSS variable in `:root` at the top of `assets/css/site.css`, with a comment naming its role (page background, panel, inset, lines, text, muted text, button, button border, accent, and so on).
+
+The first seven variables are also set by the `PALETTES` entry in `index.html`'s script, which also sets the 3D scene background and grid, so change both. The "CS" logo in the header of both pages and `favicon.svg` have the colours written in directly, so change those too. The photography lightbox background is in `photography.html`'s `<style>`.

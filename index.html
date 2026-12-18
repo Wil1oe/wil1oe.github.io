@@ -20,9 +20,9 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-tight shrink-0">
         <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="12" fill="#D5D0C4" stroke="#12313A" stroke-width="4"/>
-          <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#9CA5B1" stroke-width="2"/>
-          <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#12313A">CS</text>
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#eee5d6" stroke="#3a2e23" stroke-width="4"/>
+          <rect x="7" y="7" width="50" height="50" rx="8" fill="none" stroke="#b4672a" stroke-width="2"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1" fill="#3a2e23">CS</text>
         </svg>
         <span class="hidden sm:inline truncate">Charlie Smith</span>
       </a>
@@ -50,7 +50,7 @@
       </h1>
 
       <!-- Quick Project Jump Index -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <a href="#project-01" class="surface-card p-3.5 transition-colors flex items-center justify-between gap-3 hover:opacity-90">
           <div class="min-w-0">
             <div class="text-xs font-mono-tech theme-text-soft">01 / ROBOTICS</div>
@@ -62,13 +62,6 @@
           <div class="min-w-0">
             <div class="text-xs font-mono-tech theme-text-soft">02 / SOFTWARE</div>
             <div class="text-sm font-semibold truncate">OptiFEM</div>
-          </div>
-          <span class="font-mono-tech text-sm shrink-0">&rarr;</span>
-        </a>
-        <a href="#project-03" class="surface-card p-3.5 transition-colors flex items-center justify-between gap-3 hover:opacity-90">
-          <div class="min-w-0">
-            <div class="text-xs font-mono-tech theme-text-soft">03 / SOFTWARE</div>
-            <div class="text-sm font-semibold truncate">Coil Winder Firmware Sim</div>
           </div>
           <span class="font-mono-tech text-sm shrink-0">&rarr;</span>
         </a>
@@ -85,7 +78,7 @@
 
         <!-- Category Filter -->
         <div id="filter-bar" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by discipline">
-          <button type="button" data-filter="all" class="filter-btn active btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">All (3)</button>
+          <button type="button" data-filter="all" class="filter-btn active btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">All (2)</button>
           <button type="button" data-filter="Robotics" class="filter-btn btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">Robotics</button>
           <button type="button" data-filter="Software" class="filter-btn btn-secondary px-3 py-1.5 text-xs font-mono-tech uppercase rounded-sm min-h-[36px]">Software</button>
         </div>
@@ -158,17 +151,17 @@
     // =========================================================================
     const PALETTES = [
       {
-        name: "Palette 6: Teal",
-        page: "#D5D0C4",
-        surface: "#9CA5B1",
-        accent: "#D5D0C4",
-        muted: "#877C73",
-        ink: "#12313A",
-        inkSoft: "#44474D",
-        headerBg: "rgba(213, 208, 196, 0.94)",
-        sceneBg: 0x9CA5B1,
-        platformColor: 0x877C73,
-        gridLine: 0x12313A
+        name: "Warm paper (matches the Coil Winder Web UI)",
+        page: "#eee5d6",
+        surface: "#faf5ea",
+        accent: "#efe3ce",
+        muted: "#f3ecde",
+        ink: "#3a2e23",
+        inkSoft: "#857260",
+        headerBg: "rgba(238, 229, 214, 0.94)",
+        sceneBg: 0xf3ecde,
+        platformColor: 0xeee5d6,
+        gridLine: 0x3a2e23
       }
     ];
     let currentPaletteIdx = 0;
@@ -203,29 +196,99 @@
         title: "CNC Coil Winder",
         year: "2026 · In Progress",
         category: "Robotics",
-        tags: ["ESP32", "TMC2208", "In Progress"],
-        repoUrl: "https://github.com/Wil1oe/CNC-Coil-Winder",
+        tags: ["ESP32-C3", "ESP-IDF", "TMC2208", "QEMU", "In Progress"],
+        repos: [
+          { label: "Firmware", url: "https://github.com/Wil1oe/CNC-Coil-Winder-Firmware" },
+          { label: "Web UI", url: "https://github.com/Wil1oe/CNC-Coil-Winder-Web-UI" }
+        ],
         overview:
-          "A synchronized two-axis CNC coil winding machine designed to wind voice coils and axial flux motors. Currently in active development, it pairs an ESP32 controller with a rigid 2020 extrusion frame to coordinate spindle rotation and wire-guide traverse, and will use a built-in web UI (not built yet).",
+          "A synchronized two-axis CNC coil winding machine for voice coils and axial flux motor coils, with its own ESP-IDF firmware and a browser-based Web UI. An ESP32-C3 on a rigid 2020 extrusion frame coordinates spindle rotation with the wire-guide traverse. The Web UI designs the bobbins and motor coils, estimates their force, exports printable STEP parts, and tests the firmware in a simulator before it goes near the machine.",
         makeDescription:
-          "Constructed from a 2020 aluminum extrusion frame, an MGN9H linear rail, an 8mm (1mm pitch) lead screw, and custom 3D-printed mounts, powered by a 12V supply with 20 AWG wiring, NEMA 11 stepper motors, and TMC2208 drivers. Wire tension is currently handled with a constant friction load on the wire spool, with an active tension control system planned once smaller wire is supported. Most of the firmware still needs to be finished—a first version of the movement code is done and is currently being rebuilt, and the built-in web UI has not been built yet.",
+          "Hardware: a 2020 aluminum extrusion frame, an MGN9H linear rail, an 8mm (1mm pitch) lead screw and custom 3D-printed mounts, with NEMA 11 steppers on TMC2208 drivers and a 12V supply on 20 AWG wiring. Wire tension is a constant friction load on the spool for now, with active tension control planned for finer wire. Firmware: ESP-IDF hardware timer interrupts generate the steps, GPIO interrupts handle limit-switch homing, and direct register writes toggle the pins; S-curve velocity profiles reduce jolting, and the ISRs take function pointers so they stay general purpose. Web UI: Coil, Force, Motor design, Setup and View tabs size bobbins and brushless motor coils, estimate forces and torque, set the wiring and mechanics, and verify every move before a run. Firmware testing: the real ESP32-C3 binary runs in a patched QEMU that forwards every pin event to a model of the winder, shown in a 3D view, and a run fails on a crash, a firmware fault or a coil that ends off its groove. The hardware is not connected yet: support will be added once the firmware passes simulation testing and the wire guides are designed.",
         specs: [
-          { label: "Status", value: "In Progress" },
+          { label: "Status", value: "In Progress (Simulation Testing)" },
           { label: "Applications", value: "Voice Coils & Axial Flux Motors" },
+          { label: "Controller / Power", value: "ESP32-C3 · 12V (20 AWG)" },
           { label: "Motors / Drivers", value: "NEMA 11 + TMC2208" },
-          { label: "Controller / Power", value: "ESP32 · 12V (20 AWG)" },
           { label: "Linear Motion", value: "2020 · MGN9H · 8mm (1mm pitch)" },
           { label: "Wire Tension", value: "Constant Friction (Active Planned)" },
-          { label: "Interface", value: "Built-in Web UI (Planned)" },
-          { label: "Firmware", value: "Movement v1 Done (Rebuilding)" }
+          { label: "Firmware", value: "ESP-IDF · Timer ISRs · S-Curve Motion" },
+          { label: "Web UI", value: "Coil, Force & Motor Design · STEP Export" },
+          { label: "Firmware Testing", value: "Real Binary in Patched QEMU" }
         ],
         media: [
+          {
+            type: "titlecard",
+            kicker: "Machine · Firmware · Web UI",
+            title: "CNC Coil Winder",
+            subtitle: "A two-axis coil winding machine, its ESP-IDF firmware, and a Web UI that designs the coils and tests the firmware in simulation.",
+            stats: [
+              { label: "Controller", value: "ESP32-C3" },
+              { label: "Motion", value: "S-Curve" },
+              { label: "Firmware Test", value: "QEMU" }
+            ],
+            images: [
+              "assets/cnc-coil-winder/webui_firmware_testing.jpg",
+              "assets/cnc-coil-winder/webui_coil_winding.jpg",
+              "assets/cnc-coil-winder/webui_motor_design.jpg"
+            ],
+            alt: "CNC Coil Winder title card with Web UI screenshots",
+            caption: "CNC Coil Winder: the machine, its ESP-IDF firmware, and the Web UI for coil design and firmware testing."
+          },
           {
             type: "model3d",
             modelUrl: "assets/cnc-coil-winder/cnc_coil_winder_cad.glb",
             animate: true,
             label: "CNC Coil Winder 3D CAD",
             caption: "Live 3D Model (CNC Coil Winder): Click the viewport to orbit and zoom. Pause stops model animation while keeping orbit active."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_firmware_testing.jpg",
+            alt: "Web UI Firmware testing tab with the 3D winder part way through a two-bobbin wind",
+            caption: "Firmware testing tab: the real firmware in QEMU drives the 3D winder, part way through a two-bobbin wind."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_coil_winding.jpg",
+            alt: "Web UI Coil tab, Winding page",
+            caption: "Coil tab, Winding page: bobbin shape, wire, layers and winding speed, with STEP export of the printed bobbins and coils."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_coil_force.jpg",
+            alt: "Web UI Coil tab, Force page",
+            caption: "Coil tab, Force page: estimated force between the coil and an iron or magnet piece, with field lines and force graphs."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_motor_design.jpg",
+            alt: "Web UI Motor design tab",
+            caption: "Motor design tab: a three-phase brushless motor built from the bobbin, with torque, back-EMF and winding order."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_setup.jpg",
+            alt: "Web UI Setup tab with the wiring diagram",
+            caption: "Setup tab: machine measurements, drag-to-wire diagram, mechanics, firmware settings, manual moves and homing."
+          },
+          {
+            type: "image",
+            fit: "contain",
+            background: "#eee5d6",
+            src: "assets/cnc-coil-winder/webui_view.jpg",
+            alt: "Web UI View tab with side and top drawings",
+            caption: "View tab: side and top drawings of the bobbins on the spindle, the firmware structs, and Verify movements."
           },
           {
             type: "image",
@@ -297,39 +360,6 @@
             src: "assets/optifem/optifem_mesh_convergence_fos.png",
             alt: "Mesh convergence of minimum safety factor",
             caption: "Three-level quadratic mesh convergence (9, 7.2, and 5.76 mm) showing < 0.1% variation in safety factor."
-          }
-        ]
-      },
-      {
-        id: "project-03",
-        number: "03",
-        title: "CNC Coil Winder — Firmware Testing Simulation",
-        year: "2026",
-        category: "Software",
-        tags: ["ESP32-C3", "QEMU", "ESP-IDF", "Node.js", "three.js"],
-        repoUrl: "https://github.com/Wil1oe/CNC-Coil-Winder-Firmware-Testing-Simulation",
-        overview:
-          "A simulator for testing the firmware of the CNC Coil Winder (project 01 on this page) before it runs on the real machine. It runs the real ESP32-C3 firmware binary in a patched QEMU, feeds its pin activity into a model of the winder (carriage on an 8 mm, 1 mm-lead screw, spindle, two limit switches and two TMC2208 drivers on STEP/DIR/EN), and shows the result in a 3D viewer in the browser.",
-        makeDescription:
-          "Stock QEMU traps the ESP32-C3's dedicated-GPIO CSR writes, so QEMU is patched to forward every pin event over a unix socket to a Node.js bridge that runs the machine model. The browser UI has a drag-to-wire diagram that sets pins, switch polarity and microstepping for the firmware build, a run panel that builds S-curve motion profiles and sends them to the firmware as binary frames over UART, and a player that replays each recorded run at any speed. Homing measures the span between the limit switches and caps the carriage travel, and a run fails on a crash (carriage overruns a switch by more than 5 mm) or a firmware fault. Without QEMU, the reference firmware's logic can also run on a PC against stubs, and the test suite replays its trace through the model.",
-        specs: [
-          { label: "Tests Firmware For", value: "CNC Coil Winder (Project 01)" },
-          { label: "Target", value: "ESP32-C3 · ESP-IDF v5.5" },
-          { label: "Emulator", value: "Espressif QEMU + Pin-Bridge Patch" },
-          { label: "Machine Model", value: "Lead Screw, Spindle, 2 Switches, 2 TMC2208" },
-          { label: "Motion", value: "S-Curve Profiles (GPTimer Ticks)" },
-          { label: "Interface", value: "Browser 3D Viewer + Wiring Editor" },
-          { label: "License", value: "MIT" }
-        ],
-        media: [
-          {
-            type: "image",
-            placeholder: false,
-            fit: "contain",
-            background: "#14171c",
-            src: "assets/cnc-coil-winder-sim/firmware_sim_ui.png",
-            alt: "Coil winder firmware simulator with 3D viewer, run panel and player",
-            caption: "Simulator UI: the CNC Coil Winder model in the 3D viewer, the build & run panel with S-curve step-rate plot, and the run player."
           }
         ]
       }
@@ -575,14 +605,14 @@
       const hud = document.createElement("div");
       hud.className = "pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2";
       hud.innerHTML = `
-        <span data-role="focus-hint" class="px-2.5 py-1 border font-mono-tech text-[11px]" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);">
+        <span data-role="focus-hint" class="px-2.5 py-1 border font-mono-tech text-[11px]" style="background-color: var(--btn); border-color: var(--btn-border); color: var(--ink);">
           Click model to orbit &amp; zoom
         </span>
         <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 ml-auto">
-          <button type="button" data-zoom="toggle-anim" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--bg-accent); border-color: var(--ink); color: var(--ink);" aria-label="Pause or play 3D model animation">Pause</button>
-          <button type="button" data-zoom="in" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Zoom in">+</button>
-          <button type="button" data-zoom="out" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Zoom out">&minus;</button>
-          <button type="button" data-zoom="reset" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--bg-page); border-color: var(--ink); color: var(--ink);" aria-label="Reset 3D view">Reset</button>
+          <button type="button" data-zoom="toggle-anim" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--btn); border-color: var(--btn-border); color: var(--ink);" aria-label="Pause or play 3D model animation">Pause</button>
+          <button type="button" data-zoom="in" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--btn); border-color: var(--btn-border); color: var(--ink);" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="out" class="w-8 h-8 border font-mono-tech text-sm font-bold" style="background-color: var(--btn); border-color: var(--btn-border); color: var(--ink);" aria-label="Zoom out">&minus;</button>
+          <button type="button" data-zoom="reset" class="px-2.5 h-8 border font-mono-tech text-[11px] uppercase" style="background-color: var(--btn); border-color: var(--btn-border); color: var(--ink);" aria-label="Reset 3D view">Reset</button>
         </div>
       `;
       container.appendChild(hud);
@@ -596,13 +626,13 @@
           canvasWrap.classList.add("cursor-grab");
           canvasWrap.style.touchAction = "none";
           focusHint.textContent = "Interactive: Drag to orbit · Scroll to zoom";
-          focusHint.style.backgroundColor = "var(--bg-accent)";
+          focusHint.style.backgroundColor = "var(--line)";
         } else {
           canvasWrap.classList.add("cursor-pointer");
           canvasWrap.classList.remove("cursor-grab", "cursor-grabbing");
           canvasWrap.style.touchAction = "pan-y";
           focusHint.textContent = "Click model to orbit & zoom";
-          focusHint.style.backgroundColor = "var(--bg-page)";
+          focusHint.style.backgroundColor = "var(--btn)";
         }
       }
       setFocused(false);
@@ -913,7 +943,36 @@
       if (type === "video") return "VIDEO";
       if (type === "animated") return "ANIMATED";
       if (type === "model3d") return "3D MODEL";
+      if (type === "titlecard") return "TITLE";
       return "IMAGE";
+    }
+
+    // Title card slide: kicker, title, subtitle, stats and up to 4 overlapping images.
+    function buildTitleCardMarkup(item) {
+      const stats = (item.stats || [])
+        .map(
+          (s) => `
+            <div class="titlecard-stat">
+              <div class="titlecard-stat-label">${escapeHtml(s.label)}</div>
+              <div class="titlecard-stat-value">${escapeHtml(s.value)}</div>
+            </div>`
+        )
+        .join("");
+      const shots = (item.images || [])
+        .slice(0, 4)
+        .map((src, i) => `<img class="titlecard-shot titlecard-shot-${i}" src="${escapeHtml(src)}" alt="" loading="lazy" />`)
+        .join("");
+      return `
+        <div class="titlecard" role="img" aria-label="${escapeHtml(item.alt || item.title || "")}">
+          ${shots}
+          <div class="titlecard-text">
+            ${item.kicker ? `<div class="titlecard-kicker">${escapeHtml(item.kicker)}</div>` : ""}
+            <div class="titlecard-title">${escapeHtml(item.title || "")}</div>
+            ${item.subtitle ? `<div class="titlecard-subtitle">${escapeHtml(item.subtitle)}</div>` : ""}
+            <div class="titlecard-rule"></div>
+            <div class="titlecard-stats">${stats}</div>
+          </div>
+        </div>`;
     }
 
     function renderProjects() {
@@ -934,6 +993,9 @@
             .map((item, idx) => {
               if (item.type === "model3d") {
                 return `<div class="gallery-slide" data-slide-index="${idx}"><div class="w-full h-full relative" data-model3d-slot data-project-id="${project.id}"></div></div>`;
+              }
+              if (item.type === "titlecard") {
+                return `<div class="gallery-slide" data-slide-index="${idx}">${buildTitleCardMarkup(item)}</div>`;
               }
               if (item.placeholder) {
                 return `<div class="gallery-slide" data-slide-index="${idx}">${buildPlaceholderMarkup(item)}</div>`;
@@ -983,6 +1045,20 @@
           const thumbsHtml = project.media
             .map((item, idx) => {
               const isActive = idx === currentIdx ? "active" : "";
+              if (item.type === "titlecard") {
+                return `
+                  <button
+                    type="button"
+                    class="thumb-btn ${isActive} relative w-16 h-10 overflow-hidden shrink-0 flex items-center justify-center"
+                    data-action="goto"
+                    data-project="${project.id}"
+                    data-index="${idx}"
+                    aria-label="View title slide ${idx + 1}"
+                  >
+                    <span class="font-mono-tech text-[10px] font-semibold uppercase tracking-tight">TITLE</span>
+                  </button>
+                `;
+              }
               if (item.placeholder || item.type === "video" || item.type === "model3d" || item.type === "animated") {
                 const badge = item.type === "video" ? "VID" : item.type === "model3d" ? "3D" : item.type === "animated" ? "GIF" : "IMG";
                 if (!item.placeholder && item.type === "animated" && !item.isVideo && !/\.(mp4|webm|mov)$/i.test(item.src)) {
@@ -1043,7 +1119,17 @@
 
           const tagsHtml = project.tags
             .map(
-              (t) => `<span class="px-2 py-0.5 text-[11px] font-mono-tech border theme-border" style="background-color: var(--bg-page);">${escapeHtml(t)}</span>`
+              (t) => `<span class="px-2 py-0.5 text-[11px] font-mono-tech border theme-border" style="background-color: var(--bg-inset);">${escapeHtml(t)}</span>`
+            )
+            .join("");
+
+          const repos = project.repos || [{ label: "Repo", url: project.repoUrl }];
+          const reposHtml = repos
+            .map(
+              (r) => `
+                  <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1 text-xs font-mono-tech uppercase inline-flex items-center min-h-[30px]">
+                    ${escapeHtml(r.label)} &nearr;
+                  </a>`
             )
             .join("");
 
@@ -1060,9 +1146,7 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   ${tagsHtml}
-                  <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1 text-xs font-mono-tech uppercase inline-flex items-center min-h-[30px]">
-                    Repo &nearr;
-                  </a>
+                  ${reposHtml}
                 </div>
               </div>
 
@@ -1125,7 +1209,7 @@
                   </div>
                 </div>
                 <div class="lg:col-span-5">
-                  <div class="p-4 sm:p-5 h-full border-[1.5px] theme-border" style="background-color: var(--bg-page);">
+                  <div class="p-4 sm:p-5 h-full border-[1.5px] theme-border" style="background-color: var(--bg-inset);">
                     <h4 class="font-mono-tech text-xs uppercase tracking-wider pb-2 border-b-[1.5px] theme-border mb-2">Build Specifications</h4>
                     <div>${specsHtml}</div>
                   </div>

@@ -1,13 +1,31 @@
 /* Shared styles for index.html and photography.html */
 
 :root {
-  --bg-page: #D5D0C4;
-  --bg-surface: #9CA5B1;
-  --bg-accent: #D5D0C4;
-  --bg-muted: #877C73;
-  --ink: #12313A;
-  --ink-soft: #44474D;
-  --header-bg: rgba(213, 208, 196, 0.94);
+  /* Warm paper palette (same as the Coil Winder Web UI).
+     index.html's PALETTES entry sets the first seven again; keep them in step. */
+  --bg-page: #eee5d6;      /* page background */
+  --bg-surface: #faf5ea;   /* panel */
+  --bg-accent: #efe3ce;    /* button */
+  --bg-muted: #f3ecde;     /* inset */
+  --ink: #3a2e23;          /* text */
+  --ink-soft: #857260;     /* muted text */
+  --header-bg: rgba(238, 229, 214, 0.94);
+  --bg-inset: #f3ecde;     /* inset */
+  --line: #dccdb5;         /* lines */
+  --btn: #efe3ce;          /* button */
+  --btn-border: #c6b18f;   /* button border */
+  --accent: #a4452a;       /* accent / selected */
+  --on-accent: #ffffff;    /* text on go button / on copper */
+  --go: #4f7a3a;           /* go button */
+  --input-bg: #fffdf8;     /* input background */
+  --input-ink: #2a2119;    /* input text */
+  --gold: #b97f0a;         /* highlight */
+  --error: #b3261e;
+  --warning: #8a5d00;
+  --ok: #45702f;
+  --copper: #b4672a;
+  --metal: #a8987f;
+  --core: #c9baa1;
 }
 
 * {
@@ -30,11 +48,11 @@ body {
 
 .theme-header {
   background-color: var(--header-bg);
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--line);
 }
 
 .theme-border {
-  border-color: var(--ink);
+  border-color: var(--line);
 }
 
 .theme-text-soft {
@@ -48,13 +66,13 @@ body {
 
 .surface-card {
   background-color: var(--bg-surface);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line);
 }
 
 /* Clean solid project card */
 .project-card-blur {
   background-color: var(--bg-surface);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--line);
   padding: 1.5rem;
 }
 
@@ -65,8 +83,8 @@ body {
 }
 
 .accent-pill {
-  background-color: var(--bg-accent);
-  border: 1px solid var(--ink);
+  background-color: var(--btn);
+  border: 1px solid var(--btn-border);
   color: var(--ink);
 }
 
@@ -75,26 +93,31 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--ink);
-  color: var(--bg-page);
-  border: 1.5px solid var(--ink);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: 1.5px solid var(--accent);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--bg-accent);
-  color: var(--ink);
+  background-color: var(--copper);
+  border-color: var(--copper);
 }
 
 .btn-secondary {
-  background-color: var(--bg-page);
+  background-color: var(--btn);
   color: var(--ink);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--btn-border);
   transition: background-color 0.2s ease;
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-accent);
+  background-color: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .gallery-track {
@@ -147,8 +170,8 @@ body {
 }
 
 .thumb-btn {
-  border: 1.5px solid transparent;
-  background-color: var(--bg-page);
+  border: 1.5px solid var(--line);
+  background-color: var(--bg-surface);
   transition: border-color 0.2s ease, opacity 0.2s ease;
   opacity: 0.72;
 }
@@ -158,23 +181,117 @@ body {
 }
 
 .thumb-btn.active {
-  border-color: var(--ink);
+  border-color: var(--accent);
   opacity: 1;
-  box-shadow: 0 0 0 1px var(--ink);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .filter-btn.active {
-  background-color: var(--ink);
-  color: var(--bg-page);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .project-divider {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1.5px solid var(--line);
 }
 
-.nav-link.active {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
-  font-weight: 600;
+/* Title card slide (media type "titlecard"): text on the left, overlapping
+   screenshots on the right. Sizes use cqw so it scales with the gallery width. */
+.titlecard {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(to right, rgba(58, 46, 35, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 46, 35, 0.05) 1px, transparent 1px);
+  background-size: 4cqw 4cqw;
 }
+
+.titlecard-text {
+  position: absolute;
+  left: 8cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 39cqw;
+  z-index: 2;
+}
+
+.titlecard-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.35cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background-color: var(--accent);
+  padding: 0.35cqw 0.8cqw;
+  margin-bottom: 1.6cqw;
+}
+
+.titlecard-title {
+  font-size: 5.6cqw;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.titlecard-subtitle {
+  margin-top: 1.4cqw;
+  font-size: 1.75cqw;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.titlecard-rule {
+  margin: 2cqw 0 1.6cqw;
+  height: 0.25cqw;
+  width: 8cqw;
+  background-color: var(--copper);
+}
+
+.titlecard-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9cqw;
+}
+
+.titlecard-stat {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line);
+  padding: 0.7cqw 1cqw;
+}
+
+.titlecard-stat-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 1cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.titlecard-stat-value {
+  font-size: 1.7cqw;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gallery-slide .titlecard-shot {
+  position: absolute;
+  width: 34cqw;
+  height: auto;
+  aspect-ratio: 2000 / 1267;
+  object-fit: cover;
+  border: 1px solid var(--btn-border);
+  background-color: var(--bg-surface);
+  box-shadow: 0 1.2cqw 2.8cqw rgba(58, 46, 35, 0.22);
+}
+
+.gallery-slide .titlecard-shot-0 { right: 3.5cqw; top: 5cqw;  width: 44cqw; z-index: 1; }
+.gallery-slide .titlecard-shot-1 { right: 27cqw;  top: 28cqw; width: 24cqw; z-index: 3; }
+.gallery-slide .titlecard-shot-2 { right: 2.5cqw; top: 30cqw; width: 26cqw; z-index: 3; }
+.gallery-slide .titlecard-shot-3 { right: 20cqw;  top: 2cqw;  width: 16cqw; z-index: 0; }
